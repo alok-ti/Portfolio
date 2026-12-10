@@ -7,6 +7,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { CommandPaletteProvider } from "@/components/navigation/CommandPalette";
 import { Navbar } from "@/components/navigation/Navbar";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { CursorTrail } from "@/components/effects/CursorTrail";
 import { personalInfo } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -119,6 +120,8 @@ export default function RootLayout({
         <div aria-hidden="true" className="grain-overlay" />
         {/* Reading progress bar */}
         <ScrollProgress />
+        {/* Cursor glow trail (fine pointers, reduced-motion aware) */}
+        <CursorTrail />
         {/* Structured data (JSON-LD) for search engines */}
         <script
           type="application/ld+json"

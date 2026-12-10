@@ -16,6 +16,8 @@ import {
 import { personalInfo, projects, skillGroups } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { ScrambleText } from "@/components/ui/ScrambleText";
+import { HeroCanvas } from "@/components/effects/HeroCanvas";
 import { copyToClipboard } from "@/lib/clipboard";
 import { useToast } from "@/components/ui/Toast";
 import { useScrollToSection } from "@/components/providers/SmoothScrollProvider";
@@ -135,7 +137,7 @@ export function HeroBento() {
       id="hero"
       className="relative mx-auto flex min-h-dvh w-full max-w-6xl scroll-mt-28 flex-col justify-center px-6 pb-24 pt-28"
     >
-      {/* Ambient texture layer — slow-drifting aurora (Hero/Support/Texture) */}
+      {/* Ambient texture layer — slow-drifting aurora + CGI wireframe canvas */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -143,6 +145,7 @@ export function HeroBento() {
         <div className="aurora aurora-a" />
         <div className="aurora aurora-b" />
         <div className="aurora aurora-c" />
+        <HeroCanvas />
       </div>
       <div className="relative grid grid-cols-1 gap-4 md:grid-cols-12">
         {/* ---- Card 1 — Main identity & pitch ---- */}
@@ -179,7 +182,10 @@ export function HeroBento() {
                           delay: 0.1 + wordIndex * 0.06,
                         }}
                       >
-                        {word}
+                        <ScrambleText
+                          text={word}
+                          delay={260 + wordIndex * 110}
+                        />
                       </motion.span>
                     ))}
                   </span>

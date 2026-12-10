@@ -1,5 +1,7 @@
 "use client";
 
+import { motion } from "motion/react";
+
 import {
   useCallback,
   useEffect,
@@ -362,18 +364,35 @@ export function TerminalSection() {
         >
           {lines.map((line) =>
             line.kind === "command" ? (
-              <p key={line.id} className="metric mt-3 break-words text-sm">
+              <motion.p
+                key={line.id}
+                className="metric mt-3 break-words text-sm"
+                initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.5 }}
+                animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+                transition={{
+                  duration: 0.32,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: line.id < 2 ? line.id * 0.3 : 0,
+                }}
+              >
                 <span className="text-emerald-400">visitor@portfolio</span>
                 <span className="text-ink">:~$</span>{" "}
                 <span className="text-ink">{line.text}</span>
-              </p>
+              </motion.p>
             ) : (
-              <p
+              <motion.p
                 key={line.id}
                 className={`metric whitespace-pre-wrap break-words text-sm leading-relaxed ${TONE_CLASSES[line.tone]}`}
+                initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.5 }}
+                animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+                transition={{
+                  duration: 0.38,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: line.id < 2 ? line.id * 0.38 : 0,
+                }}
               >
                 {line.text || "\u00A0"}
-              </p>
+              </motion.p>
             ),
           )}
         </div>
