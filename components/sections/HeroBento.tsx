@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import {
   ArrowUpRight,
+  BrainCircuit,
   Check,
   Cloud,
   Code,
@@ -48,6 +49,7 @@ function useCountUp(target: number, active: boolean): number {
 
 const CATEGORY_ICONS: Record<string, typeof Code> = {
   Languages: Code,
+  "AI / ML": BrainCircuit,
   "Frontend & UI": Layers,
   "Backend & Databases": Database,
   "Cloud & DevOps": Cloud,

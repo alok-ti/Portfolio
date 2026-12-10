@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import {
   Box,
   Braces,
+  BrainCircuit,
   Code,
   Cloud,
   Cpu,
@@ -28,6 +29,7 @@ type IconType = ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 /** Group header icons — same vocabulary as the hero tech marquee. */
 const CATEGORY_ICONS: Record<SkillCategory, IconType> = {
   Languages: Code,
+  "AI / ML": BrainCircuit,
   "Frontend & UI": Layers,
   "Backend & Databases": Database,
   "Cloud & DevOps": Cloud,
