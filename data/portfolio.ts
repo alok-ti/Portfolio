@@ -49,6 +49,8 @@ export interface PersonalInfo {
   location: string;
   /** 1–2 sentences: what you build and what drives you. */
   shortBio: string;
+  /** Your engineering philosophy — one line the `whoami` command prints. */
+  philosophy: string;
   email: string;
   /** Absolute URL to your resume PDF. */
   resumeUrl: string;
@@ -103,6 +105,7 @@ export const personalInfo: PersonalInfo = {
   availabilityStatus: "[YOUR AVAILABILITY STATUS]",
   location: "[YOUR LOCATION]",
   shortBio: "[YOUR SHORT BIO]",
+  philosophy: "[YOUR ENGINEERING PHILOSOPHY]",
   email: "[YOUR EMAIL]",
   resumeUrl: "[YOUR RESUME URL]",
   socials: [

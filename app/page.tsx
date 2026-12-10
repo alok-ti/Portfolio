@@ -1,10 +1,12 @@
-import { ArrowUpRight, Mail, MapPin, Terminal } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import {
   experience,
   personalInfo,
   projects,
   skillGroups,
 } from "@/data/portfolio";
+import { HeroBento } from "@/components/sections/HeroBento";
+import { TerminalSection } from "@/components/sections/TerminalSection";
 
 const tokenSwatches = [
   { name: "Background", value: "#09090B", className: "bg-background" },
@@ -18,78 +20,8 @@ const tokenSwatches = [
 export default function Home() {
   return (
     <main id="main" className="dot-grid">
-      {/* ---------------- Hero ---------------- */}
-      <section
-        id="hero"
-        className="mx-auto flex min-h-dvh w-full max-w-5xl scroll-mt-28 flex-col justify-center px-6 pb-24 pt-32"
-      >
-        <p className="mb-8 inline-flex items-center gap-2.5 self-start rounded-full border border-hairline bg-surface px-4 py-1.5 text-sm text-muted transition-colors duration-150 hover:border-hairline-hover">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-          </span>
-          <span className="metric text-xs tracking-wide">
-            {personalInfo.availabilityStatus}
-          </span>
-        </p>
-
-        <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl md:text-7xl">
-          {personalInfo.name}
-          <span className="block text-muted">{personalInfo.roleHeadline}</span>
-        </h1>
-
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-          {personalInfo.shortBio}
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-            {personalInfo.location}
-          </span>
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-ink"
-          >
-            <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-            {personalInfo.email}
-          </a>
-        </div>
-
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="glow-accent inline-flex items-center gap-2 rounded-[8px] bg-accent px-6 py-3 text-sm font-semibold text-ink transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
-          >
-            Get in touch
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={personalInfo.resumeUrl}
-            className="inline-flex items-center gap-2 rounded-[8px] border border-hairline bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:border-hairline-hover hover:bg-elevated"
-          >
-            Résumé
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-
-        <ul className="mt-10 flex flex-wrap gap-3">
-          {personalInfo.socials.map((social) => (
-            <li key={social.platform}>
-              <a
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2 text-sm text-muted transition-colors duration-150 hover:border-hairline-hover hover:bg-elevated hover:text-ink"
-              >
-                {social.label}
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* ---------------- Hero bento ---------------- */}
+      <HeroBento />
 
       {/* ---------------- Projects ---------------- */}
       <section
@@ -205,46 +137,7 @@ export default function Home() {
       </section>
 
       {/* ---------------- Terminal ---------------- */}
-      <section
-        id="terminal"
-        aria-labelledby="terminal-title"
-        className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 py-24"
-      >
-        <h2
-          id="terminal-title"
-          className="text-sm font-semibold uppercase tracking-[0.14em] text-accent"
-        >
-          CLI Terminal
-        </h2>
-        <p className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-          Interactive shell
-        </p>
-        <div className="mt-10 overflow-hidden rounded-[12px] border border-hairline bg-surface">
-          <div className="flex items-center gap-2 border-b border-hairline px-4 py-3">
-            <span className="h-3 w-3 rounded-full bg-red-400/80" aria-hidden="true" />
-            <span className="h-3 w-3 rounded-full bg-yellow-400/80" aria-hidden="true" />
-            <span className="h-3 w-3 rounded-full bg-emerald-400/80" aria-hidden="true" />
-            <span className="metric ml-2 text-xs text-muted">zsh — portfolio</span>
-          </div>
-          <div className="space-y-2 p-6">
-            <p className="metric text-sm text-muted">
-              <span className="text-accent">➜</span> whoami
-            </p>
-            <p className="metric text-sm text-ink">
-              {personalInfo.name} — {personalInfo.roleHeadline}
-            </p>
-            <p className="metric text-sm text-muted">
-              <span className="text-accent">➜</span> cat status.txt
-            </p>
-            <p className="metric text-sm text-ink">{personalInfo.availabilityStatus}</p>
-            <p className="metric flex items-center gap-2 text-sm text-muted">
-              <span className="text-accent">➜</span>
-              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="inline-block h-4 w-2 animate-pulse bg-accent/70" aria-hidden="true" />
-            </p>
-          </div>
-        </div>
-      </section>
+      <TerminalSection />
 
       {/* ---------------- Contact ---------------- */}
       <section
