@@ -80,8 +80,8 @@ export function CursorTrail() {
           point.y,
           radius * 3.2,
         );
-        glow.addColorStop(0, `rgba(129, 140, 248, ${alpha})`);
-        glow.addColorStop(1, "rgba(129, 140, 248, 0)");
+        glow.addColorStop(0, `rgba(100, 255, 218, ${alpha})`);
+        glow.addColorStop(1, "rgba(100, 255, 218, 0)");
         context.beginPath();
         context.arc(point.x, point.y, radius * 3.2, 0, Math.PI * 2);
         context.fillStyle = glow;

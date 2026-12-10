@@ -8,6 +8,7 @@ import { CommandPaletteProvider } from "@/components/navigation/CommandPalette";
 import { Navbar } from "@/components/navigation/Navbar";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { CursorTrail } from "@/components/effects/CursorTrail";
+import SideRails from "@/components/navigation/SideRails";
 import { personalInfo } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#09090b",
+  themeColor: "#020c1b",
   colorScheme: "dark",
 };
 
@@ -122,6 +123,8 @@ export default function RootLayout({
         <ScrollProgress />
         {/* Cursor glow trail (fine pointers, reduced-motion aware) */}
         <CursorTrail />
+        {/* Fixed social/email side rails (award-portfolio signature) */}
+        <SideRails />
         {/* Structured data (JSON-LD) for search engines */}
         <script
           type="application/ld+json"

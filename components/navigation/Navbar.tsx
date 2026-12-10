@@ -37,7 +37,7 @@ function getMonogram(name: string): string {
 /**
  * Navbar — centered floating glassmorphic pill.
  *
- * - Sticky pill: `top-4 z-40`, frosted `#111113` glass over content.
+ * - Sticky pill: `top-4 z-40`, frosted surface glass over content.
  * - Scroll-spy: the active section is marked by a spring-animated
  *   indicator pill (`layoutId="navIndicator"`).
  * - `⌘K` trigger opens the global command palette.
@@ -106,7 +106,7 @@ export function Navbar() {
     <header className="sticky top-4 z-40 px-4">
       <nav
         aria-label="Primary"
-        className="mx-auto flex w-full max-w-4xl items-center gap-3 rounded-full border border-white/10 bg-[#111113]/75 px-4 py-2 shadow-lg shadow-black/30 backdrop-blur-md"
+        className="mx-auto flex w-full max-w-4xl items-center gap-3 rounded-full border border-white/10 bg-surface/75 px-4 py-2 shadow-lg shadow-black/30 backdrop-blur-md"
       >
         {/* Monogram */}
         <a
@@ -203,7 +203,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={SPRING}
-            className="mx-auto mt-2 w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-[#111113]/95 shadow-xl shadow-black/40 backdrop-blur-md md:hidden"
+            className="mx-auto mt-2 w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-surface/95 shadow-xl shadow-black/40 backdrop-blur-md md:hidden"
           >
             <ul className="flex flex-col p-2">
               {NAV_LINKS.map((link) => {

@@ -296,7 +296,7 @@ function commandSite(): CommandOutput {
         tone: "default",
       },
       {
-        text: "design      : Deep Obsidian — bg #09090B · surface #111113 · accent #6366F1",
+        text: "design      : Midnight Navy — bg #020C1B · surface #0A192F · accent #64FFDA",
         tone: "default",
       },
       {
@@ -583,14 +583,20 @@ export function TerminalSection() {
       aria-labelledby="terminal-title"
       className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 py-24"
     >
-      <h2
-        id="terminal-title"
-        className="text-sm font-semibold uppercase tracking-[0.14em] text-accent"
-      >
-        CLI Terminal
-      </h2>
-      <p className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-        Interactive shell
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="h-px flex-1 bg-hairline-hover" />
+        <h2
+          id="terminal-title"
+          className="flex shrink-0 items-center gap-2.5 text-2xl font-bold tracking-tight text-ink md:text-3xl"
+        >
+          <span className="font-mono text-xl text-accent md:text-2xl">04.</span>
+          Interactive Shell
+        </h2>
+        <span aria-hidden="true" className="h-px flex-1 bg-hairline-hover" />
+      </div>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-muted">
+        A live CLI over my portfolio data — system reports, case studies, and
+        project deep dives.
       </p>
 
       {/* Quick-command chips */}

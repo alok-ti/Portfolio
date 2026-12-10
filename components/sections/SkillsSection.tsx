@@ -64,8 +64,8 @@ export default function SkillsSection() {
     >
       {/* Section header */}
       <SectionHeading
-        eyebrow="Skills"
-        title="Technical Arsenal"
+        number="03"
+        title="Skills & Expertise"
         titleId="skills-title"
         description="The categorized stack I reach for when building production systems."
       />

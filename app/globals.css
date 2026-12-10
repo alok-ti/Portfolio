@@ -9,22 +9,22 @@
    ============================================================ */
 
 @theme {
-  /* ---- Surfaces — Deep Obsidian palette ---- */
-  --color-background: #09090b; /* Background Primary — Deep Obsidian */
-  --color-surface: #111113; /* Surface / Bento Card */
-  --color-elevated: #18181b; /* Elevated Hover Surface */
+  /* ---- Surfaces — Midnight Navy palette (Halcyon-style) ---- */
+  --color-background: #020c1b; /* Background Primary — deep midnight navy */
+  --color-surface: #0a192f; /* Surface / Card */
+  --color-elevated: #112240; /* Elevated Hover Surface */
 
   /* ---- Hairline borders ---- */
   --color-hairline: rgba(255, 255, 255, 0.08);
   --color-hairline-hover: rgba(255, 255, 255, 0.16);
 
   /* ---- Type ---- */
-  --color-ink: #fafafa; /* Primary Text */
-  --color-muted: #a1a1aa; /* Secondary Text */
+  --color-ink: #e6f1ff; /* Primary Text — soft light blue */
+  --color-muted: #8892b0; /* Secondary Text — slate */
 
-  /* ---- Accent — Electric Indigo ---- */
-  --color-accent: #6366f1;
-  --color-accent-soft: rgba(99, 102, 241, 0.15); /* ambient glow */
+  /* ---- Accent — Mint Teal ---- */
+  --color-accent: #64ffda;
+  --color-accent-soft: rgba(100, 255, 218, 0.12); /* ambient glow */
 
   /* ---- Typography ---- */
   --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, -apple-system,
@@ -87,7 +87,7 @@
   }
 
   ::selection {
-    background: rgba(99, 102, 241, 0.35);
+    background: rgba(100, 255, 218, 0.3);
     color: var(--color-ink);
   }
 
@@ -132,10 +132,10 @@
   background-position: 0 0;
 }
 
-/* Ambient accent glow — soft indigo bloom behind focal elements. */
+/* Ambient accent glow — soft mint bloom behind focal elements. */
 @utility glow-accent {
   box-shadow:
-    0 0 0 1px rgba(99, 102, 241, 0.22),
+    0 0 0 1px rgba(100, 255, 218, 0.22),
     0 8px 48px -12px var(--color-accent-soft);
 }
 
@@ -252,7 +252,7 @@ html.lenis body {
   height: 460px;
   top: -110px;
   left: -90px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.32), transparent 70%);
+  background: radial-gradient(circle, rgba(100, 255, 218, 0.18), transparent 70%);
   animation: aurora-drift-a 22s ease-in-out infinite alternate;
 }
 .aurora-b {
@@ -260,7 +260,7 @@ html.lenis body {
   height: 380px;
   top: 30%;
   right: -120px;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(100, 255, 218, 0.13), transparent 70%);
   animation: aurora-drift-b 26s ease-in-out infinite alternate;
 }
 .aurora-c {
@@ -268,7 +268,7 @@ html.lenis body {
   height: 320px;
   bottom: -100px;
   left: 32%;
-  background: radial-gradient(circle, rgba(165, 180, 252, 0.16), transparent 70%);
+  background: radial-gradient(circle, rgba(125, 230, 205, 0.1), transparent 70%);
   animation: aurora-drift-c 30s ease-in-out infinite alternate;
 }
 @keyframes aurora-drift-a {
@@ -298,7 +298,7 @@ html.lenis body {
 
 /* Gradient headline text */
 .text-gradient {
-  background: linear-gradient(118deg, #fafafa 0%, #c7d2fe 42%, #6366f1 100%);
+  background: linear-gradient(118deg, #e6f1ff 0%, #ccd6f6 42%, #64ffda 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -350,7 +350,7 @@ html.lenis body {
   height: 2px;
   z-index: 60;
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, #6366f1, #818cf8, #a5b4fc);
+  background: linear-gradient(90deg, #64ffda, #7df0d2, #a7f3e3);
 }
 
 /* ============================================================

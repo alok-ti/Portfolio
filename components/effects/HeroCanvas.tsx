@@ -143,7 +143,7 @@ export function HeroCanvas() {
         }
         context.beginPath();
         context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
-        context.fillStyle = "rgba(129, 140, 248, 0.28)";
+        context.fillStyle = "rgba(100, 255, 218, 0.24)";
         context.fill();
       }
       for (let i = 0; i < particles.length; i += 1) {
@@ -158,7 +158,7 @@ export function HeroCanvas() {
             context.beginPath();
             context.moveTo(pa.x, pa.y);
             context.lineTo(pb.x, pb.y);
-            context.strokeStyle = `rgba(99, 102, 241, ${
+            context.strokeStyle = `rgba(100, 255, 218, ${
               0.1 * (1 - distance / LINK_DISTANCE)
             })`;
             context.lineWidth = 1;
@@ -210,7 +210,7 @@ export function HeroCanvas() {
         context.beginPath();
         context.moveTo(pa.x, pa.y);
         context.lineTo(pb.x, pb.y);
-        context.strokeStyle = `rgba(99, 102, 241, ${0.16 + depth * 0.35})`;
+        context.strokeStyle = `rgba(100, 255, 218, ${0.16 + depth * 0.35})`;
         context.lineWidth = 0.6 + depth * 1.1;
         context.stroke();
       }
@@ -226,8 +226,8 @@ export function HeroCanvas() {
           point.y,
           radius * 4,
         );
-        glow.addColorStop(0, `rgba(165, 180, 252, ${0.32 * point.depth})`);
-        glow.addColorStop(1, "rgba(165, 180, 252, 0)");
+        glow.addColorStop(0, `rgba(125, 230, 205, ${0.32 * point.depth})`);
+        glow.addColorStop(1, "rgba(125, 230, 205, 0)");
         context.beginPath();
         context.arc(point.x, point.y, radius * 4, 0, Math.PI * 2);
         context.fillStyle = glow;
@@ -235,7 +235,7 @@ export function HeroCanvas() {
 
         context.beginPath();
         context.arc(point.x, point.y, radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(199, 210, 254, ${0.45 + point.depth * 0.5})`;
+        context.fillStyle = `rgba(170, 240, 220, ${0.45 + point.depth * 0.5})`;
         context.fill();
       }
     };

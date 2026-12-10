@@ -54,8 +54,8 @@ export default function ProjectsSection() {
     >
       {/* Section header */}
       <SectionHeading
-        eyebrow="Selected Work"
-        title="Featured Engineering Projects"
+        number="01"
+        title="Some Things I've Built"
         titleId="projects-title"
         description="Systems built end to end — each with the problem it solves, how it is architected, and the measurable impact it shipped."
       />

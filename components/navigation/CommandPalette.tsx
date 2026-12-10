@@ -399,7 +399,7 @@ function CommandPaletteModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -8, scale: 0.97 }}
         transition={SPRING}
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#111113]/95 shadow-2xl shadow-black/50 backdrop-blur-xl"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-surface/95 shadow-2xl shadow-black/50 backdrop-blur-xl"
       >
         {/* Search row */}
         <div className="flex items-center gap-3 border-b border-hairline px-4 py-3.5">

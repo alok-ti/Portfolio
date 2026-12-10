@@ -44,6 +44,8 @@ export interface PersonalInfo {
   name: string;
   /** The headline shown under/next to your name, e.g. "Software Engineer". */
   roleHeadline: string;
+  /** Big hero tagline, e.g. "I build ML systems that ship." */
+  heroTagline: string;
   /** Availability badge copy, e.g. "Open to SWE roles · Dec 2026". */
   availabilityStatus: string;
   /** City / region, e.g. "Indore, India". */
@@ -117,6 +119,7 @@ export interface SkillGroup {
 export const personalInfo: PersonalInfo = {
   name: "Alok Tiwari",
   roleHeadline: "AI/ML Engineer",
+  heroTagline: "I build ML systems that ship.",
   availabilityStatus: "Available for AI/ML Engineering Roles",
   location: "Indore, India",
   shortBio:

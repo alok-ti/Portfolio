@@ -118,17 +118,22 @@ export default function ContactSection() {
         aria-labelledby="contact-title"
         className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 pb-24 pt-24"
       >
-        {/* Closing headline */}
-        <p className="metric text-xs uppercase tracking-[0.18em] text-accent">
-          Contact
-        </p>
-        <h2
-          id="contact-title"
-          className="mt-3 max-w-2xl text-4xl font-semibold tracking-tight text-ink md:text-5xl"
-        >
+        {/* Closing headline — numbered editorial style */}
+        <div className="flex items-center gap-4">
+          <span aria-hidden="true" className="h-px flex-1 bg-hairline-hover" />
+          <h2
+            id="contact-title"
+            className="flex shrink-0 items-center gap-2.5 text-2xl font-bold tracking-tight text-ink md:text-3xl"
+          >
+            <span className="font-mono text-xl text-accent md:text-2xl">05.</span>
+            Get In Touch
+          </h2>
+          <span aria-hidden="true" className="h-px flex-1 bg-hairline-hover" />
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-3xl font-semibold tracking-tight text-ink md:text-4xl">
           Let&apos;s build something resilient.
-        </h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+        </p>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
           Have a role, a project, or a hard problem worth solving? My inbox is
           open.
         </p>
@@ -406,21 +411,22 @@ export default function ContactSection() {
         </div>
       </section>
 
-      {/* Minimal footer */}
+      {/* Minimal footer — centered credit */}
       <footer className="border-t border-hairline">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
-          <p className="metric text-xs text-muted">
-            ©{" "}
-            <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
-            {personalInfo.name}. All rights reserved.
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 px-6 py-10 text-center">
+          <p className="font-mono text-xs tracking-wider text-muted">
+            Designed &amp; built by{" "}
+            <span className="text-ink">{personalInfo.name}</span>
+            {" · "}
+            <span suppressHydrationWarning>{new Date().getFullYear()}</span>
           </p>
-          <p className="metric text-xs text-muted">
-            Built with Next.js, TypeScript, Tailwind &amp; Motion
+          <p className="font-mono text-[11px] tracking-wider text-muted">
+            Next.js · TypeScript · Tailwind · Motion
           </p>
           <button
             type="button"
             onClick={scrollToTop}
-            className="metric inline-flex items-center gap-1.5 rounded-full border border-hairline px-4 py-2 text-xs text-muted transition-colors duration-[300ms] ease-ui hover:border-hairline-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="font-mono inline-flex items-center gap-1.5 rounded-full border border-hairline px-4 py-2 text-xs text-muted transition-colors duration-[300ms] ease-ui hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             Back to top ↑
           </button>

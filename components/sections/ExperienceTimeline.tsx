@@ -38,8 +38,8 @@ export default function ExperienceTimeline() {
     >
       {/* Section header */}
       <SectionHeading
-        eyebrow="Experience & Journey"
-        title="Experience & Journey"
+        number="02"
+        title="Where I've Worked"
         titleId="experience-title"
         description="Roles and internships where engineering decisions shipped measurable outcomes."
       />
@@ -61,7 +61,7 @@ export default function ExperienceTimeline() {
             className="h-full w-full origin-top"
           >
             <div className="absolute -inset-x-2 inset-y-0 rounded-full bg-accent/30 blur-[6px]" />
-            <div className="h-full w-full rounded-full bg-gradient-to-b from-accent via-[#818CF8] to-accent shadow-[0_0_12px_rgba(99,102,241,0.5)]" />
+            <div className="h-full w-full rounded-full bg-gradient-to-b from-accent via-[#7df0d2] to-accent shadow-[0_0_12px_rgba(100,255,218,0.5)]" />
           </motion.div>
         </div>
 
@@ -90,7 +90,7 @@ export default function ExperienceTimeline() {
                 transition={SPRING}
               >
                 <div className="absolute inset-0 rounded-full bg-accent/25 blur-[6px]" />
-                <div className="relative h-3.5 w-3.5 rounded-full border border-accent/50 bg-accent shadow-[0_0_10px_rgba(99,102,241,0.6)]" />
+                <div className="relative h-3.5 w-3.5 rounded-full border border-accent/50 bg-accent shadow-[0_0_10px_rgba(100,255,218,0.6)]" />
               </motion.div>
 
               {/* Milestone card */}

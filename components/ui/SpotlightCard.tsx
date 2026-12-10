@@ -20,7 +20,7 @@ interface SpotlightCardProps {
  * Mouse coordinates are tracked as motion values (no re-renders). The
  * spotlight renders the exact spec gradient —
  * `radial-gradient(400px circle at var(--x) var(--y), rgba(99,102,241,0.12), transparent 80%)`
- * over the #111113 surface with a 1px hairline border — while a gentle
+ * over the surface with a 1px hairline border — while a gentle
  * rotateX/rotateY spring (max ~4°, transform-only) gives a CGI depth cue.
  * Reduced motion disables the tilt.
  */
@@ -47,7 +47,7 @@ export function SpotlightCard({ children, className = "" }: SpotlightCardProps) 
     ).matches;
   }, []);
 
-  const spotlight = useMotionTemplate`radial-gradient(400px circle at ${x}px ${y}px, rgba(99, 102, 241, 0.12), transparent 80%)`;
+  const spotlight = useMotionTemplate`radial-gradient(400px circle at ${x}px ${y}px, rgba(100, 255, 218, 0.1), transparent 80%)`;
 
   return (
     <motion.div
@@ -69,7 +69,7 @@ export function SpotlightCard({ children, className = "" }: SpotlightCardProps) 
         tiltInputY.set(0);
       }}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111113] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-surface ${className}`}
     >
       <motion.div
         aria-hidden="true"
