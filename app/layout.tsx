@@ -9,6 +9,9 @@ import { Navbar } from "@/components/navigation/Navbar";
 import { personalInfo } from "@/data/portfolio";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+  ),
   title: {
     default: `${personalInfo.name} — ${personalInfo.roleHeadline}`,
     template: `%s — ${personalInfo.name}`,
@@ -23,17 +26,30 @@ export const metadata: Metadata = {
     "Full-Stack Developer",
     personalInfo.name,
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "/",
     title: `${personalInfo.name} — ${personalInfo.roleHeadline}`,
     description: personalInfo.shortBio,
     siteName: personalInfo.name,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${personalInfo.name} — portfolio preview`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${personalInfo.name} — ${personalInfo.roleHeadline}`,
     description: personalInfo.shortBio,
+    images: ["/og.png"],
   },
   robots: {
     index: true,
