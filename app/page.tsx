@@ -1,11 +1,11 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import {
-  experience,
   personalInfo,
-  projects,
   skillGroups,
 } from "@/data/portfolio";
 import { HeroBento } from "@/components/sections/HeroBento";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import ExperienceTimeline from "@/components/sections/ExperienceTimeline";
 import { TerminalSection } from "@/components/sections/TerminalSection";
 
 const tokenSwatches = [
@@ -24,80 +24,10 @@ export default function Home() {
       <HeroBento />
 
       {/* ---------------- Projects ---------------- */}
-      <section
-        id="projects"
-        aria-labelledby="projects-title"
-        className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 py-24"
-      >
-        <h2
-          id="projects-title"
-          className="text-sm font-semibold uppercase tracking-[0.14em] text-accent"
-        >
-          Featured Projects
-        </h2>
-        <p className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-          Selected engineering work
-        </p>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-          {projects.map((project) => (
-            <li
-              key={project.id}
-              className="group rounded-[12px] border border-hairline bg-surface p-6 transition-colors duration-150 hover:border-hairline-hover hover:bg-elevated"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-lg font-semibold text-ink">
-                  {project.title}
-                </h3>
-                <span className="metric rounded-full border border-hairline px-2.5 py-1 text-[11px] text-muted">
-                  {project.category}
-                </span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                {project.summary}
-              </p>
-              <p className="metric mt-4 text-xs text-accent">
-                {project.engineeringImpact}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProjectsSection />
 
       {/* ---------------- Experience ---------------- */}
-      <section
-        id="experience"
-        aria-labelledby="experience-title"
-        className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 py-24"
-      >
-        <h2
-          id="experience-title"
-          className="text-sm font-semibold uppercase tracking-[0.14em] text-accent"
-        >
-          Experience
-        </h2>
-        <p className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-          Internships &amp; timeline
-        </p>
-        <ol className="mt-10 space-y-4">
-          {experience.map((item) => (
-            <li
-              key={item.id}
-              className="rounded-[12px] border border-hairline bg-surface p-6 transition-colors duration-150 hover:border-hairline-hover"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-base font-semibold text-ink">
-                  {item.role}
-                  <span className="text-muted"> · {item.company}</span>
-                </h3>
-                <p className="metric text-xs text-muted">{item.period}</p>
-              </div>
-              <p className="metric mt-1 text-xs text-accent">
-                {item.employmentType} · {item.location}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <ExperienceTimeline />
 
       {/* ---------------- Skills ---------------- */}
       <section

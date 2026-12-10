@@ -57,9 +57,21 @@ export interface PersonalInfo {
   socials: SocialLink[];
 }
 
+export interface ArchitectureLayer {
+  id: string;
+  /** Layer label, e.g. "Frontend", "API / Gateway", "Database / Cache". */
+  layer: string;
+  /** What this layer does and how it is engineered. */
+  description: string;
+  /** Technologies used at this layer. */
+  tech: string[];
+}
+
 export interface Project {
   id: string;
   title: string;
+  /** Year badge, e.g. "2025". */
+  year: string;
   category: ProjectCategory;
   /** One line: what the product is and who it serves. */
   summary: string;
@@ -67,6 +79,8 @@ export interface Project {
   problem: string;
   /** Key architectural decisions and why they were made. */
   architecture: string;
+  /** System architecture layers, front to back (Frontend -> API -> Database). */
+  architectureLayers: ArchitectureLayer[];
   /** A hard metric, e.g. "p95 latency 800ms -> 180ms". */
   engineeringImpact: string;
   /** The 2–3 hardest problems you solved on this build. */
@@ -135,10 +149,31 @@ export const projects: Project[] = [
   {
     id: "project-1",
     title: "[YOUR PROJECT TITLE]",
+    year: "[YOUR YEAR]",
     category: "Full-Stack",
     summary: "[YOUR ONE-LINE SUMMARY]",
     problem: "[YOUR PROBLEM STATEMENT]",
     architecture: "[YOUR ARCHITECTURE]",
+    architectureLayers: [
+      {
+        id: "project-1-layer-1",
+        layer: "Frontend",
+        description: "[YOUR FRONTEND LAYER — what it renders and how]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-1-layer-2",
+        layer: "API / Gateway",
+        description: "[YOUR API LAYER — routing, auth, validation]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-1-layer-3",
+        layer: "Database / Cache",
+        description: "[YOUR DATA LAYER — storage, caching, migrations]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+    ],
     engineeringImpact: "[YOUR IMPACT METRIC]",
     challenges: [
       "[YOUR CHALLENGE #1]",
@@ -151,10 +186,31 @@ export const projects: Project[] = [
   {
     id: "project-2",
     title: "[YOUR PROJECT TITLE]",
+    year: "[YOUR YEAR]",
     category: "Systems/Backend",
     summary: "[YOUR ONE-LINE SUMMARY]",
     problem: "[YOUR PROBLEM STATEMENT]",
     architecture: "[YOUR ARCHITECTURE]",
+    architectureLayers: [
+      {
+        id: "project-2-layer-1",
+        layer: "Frontend",
+        description: "[YOUR FRONTEND LAYER — what it renders and how]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-2-layer-2",
+        layer: "API / Gateway",
+        description: "[YOUR API LAYER — routing, auth, validation]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-2-layer-3",
+        layer: "Database / Cache",
+        description: "[YOUR DATA LAYER — storage, caching, migrations]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+    ],
     engineeringImpact: "[YOUR IMPACT METRIC]",
     challenges: [
       "[YOUR CHALLENGE #1]",
@@ -167,10 +223,31 @@ export const projects: Project[] = [
   {
     id: "project-3",
     title: "[YOUR PROJECT TITLE]",
+    year: "[YOUR YEAR]",
     category: "AI/Tools",
     summary: "[YOUR ONE-LINE SUMMARY]",
     problem: "[YOUR PROBLEM STATEMENT]",
     architecture: "[YOUR ARCHITECTURE]",
+    architectureLayers: [
+      {
+        id: "project-3-layer-1",
+        layer: "Frontend",
+        description: "[YOUR FRONTEND LAYER — what it renders and how]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-3-layer-2",
+        layer: "API / Gateway",
+        description: "[YOUR API LAYER — routing, auth, validation]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-3-layer-3",
+        layer: "Database / Cache",
+        description: "[YOUR DATA LAYER — storage, caching, migrations]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+    ],
     engineeringImpact: "[YOUR IMPACT METRIC]",
     challenges: [
       "[YOUR CHALLENGE #1]",
@@ -183,10 +260,31 @@ export const projects: Project[] = [
   {
     id: "project-4",
     title: "[YOUR PROJECT TITLE]",
+    year: "[YOUR YEAR]",
     category: "Full-Stack",
     summary: "[YOUR ONE-LINE SUMMARY]",
     problem: "[YOUR PROBLEM STATEMENT]",
     architecture: "[YOUR ARCHITECTURE]",
+    architectureLayers: [
+      {
+        id: "project-4-layer-1",
+        layer: "Frontend",
+        description: "[YOUR FRONTEND LAYER — what it renders and how]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-4-layer-2",
+        layer: "API / Gateway",
+        description: "[YOUR API LAYER — routing, auth, validation]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+      {
+        id: "project-4-layer-3",
+        layer: "Database / Cache",
+        description: "[YOUR DATA LAYER — storage, caching, migrations]",
+        tech: ["[YOUR LAYER TECH #1]", "[YOUR LAYER TECH #2]"],
+      },
+    ],
     engineeringImpact: "[YOUR IMPACT METRIC]",
     challenges: [
       "[YOUR CHALLENGE #1]",
