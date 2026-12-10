@@ -190,9 +190,9 @@ export default function Home() {
             >
               <h3 className="text-sm font-semibold text-ink">{group.category}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
+                {group.skills.map((skill, skillIndex) => (
                   <li
-                    key={skill}
+                    key={`${group.category}-${skillIndex}`}
                     className="rounded-full border border-hairline bg-elevated px-3 py-1 text-xs text-muted"
                   >
                     {skill}

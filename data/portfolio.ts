@@ -249,37 +249,37 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Languages",
     skills: [
-      "[YOUR LANGUAGE]",
-      "[YOUR LANGUAGE]",
-      "[YOUR LANGUAGE]",
-      "[YOUR LANGUAGE]",
+      "[YOUR LANGUAGE #1]",
+      "[YOUR LANGUAGE #2]",
+      "[YOUR LANGUAGE #3]",
+      "[YOUR LANGUAGE #4]",
     ],
   },
   {
     category: "Frontend & UI",
     skills: [
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
+      "[YOUR SKILL #1]",
+      "[YOUR SKILL #2]",
+      "[YOUR SKILL #3]",
+      "[YOUR SKILL #4]",
     ],
   },
   {
     category: "Backend & Databases",
     skills: [
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
+      "[YOUR SKILL #1]",
+      "[YOUR SKILL #2]",
+      "[YOUR SKILL #3]",
+      "[YOUR SKILL #4]",
     ],
   },
   {
     category: "Cloud & DevOps",
     skills: [
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
-      "[YOUR SKILL]",
+      "[YOUR SKILL #1]",
+      "[YOUR SKILL #2]",
+      "[YOUR SKILL #3]",
+      "[YOUR SKILL #4]",
     ],
   },
 ];
