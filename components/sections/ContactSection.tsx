@@ -12,6 +12,7 @@ import {
 
 import { useLenis } from "@/components/providers/SmoothScrollProvider";
 import { useToast } from "@/components/ui/Toast";
+import { copyToClipboard } from "@/lib/clipboard";
 import { personalInfo } from "@/data/portfolio";
 
 const SPRING = { type: "spring", stiffness: 400, damping: 30 } as const;
@@ -73,12 +74,12 @@ export default function ContactSection() {
   };
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(personalInfo.email);
+    const copied = await copyToClipboard(personalInfo.email);
+    if (copied) {
       showToast("Email copied to clipboard", "success");
       setIsEmailCopied(true);
       window.setTimeout(() => setIsEmailCopied(false), 2000);
-    } catch {
+    } else {
       showToast("Could not copy email", "error");
     }
   };
@@ -409,8 +410,9 @@ export default function ContactSection() {
       <footer className="border-t border-hairline">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
           <p className="metric text-xs text-muted">
-            © {new Date().getFullYear()} {personalInfo.name}. All rights
-            reserved.
+            ©{" "}
+            <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+            {personalInfo.name}. All rights reserved.
           </p>
           <p className="metric text-xs text-muted">
             Built with Next.js, TypeScript, Tailwind &amp; Motion

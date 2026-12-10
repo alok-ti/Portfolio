@@ -16,6 +16,7 @@ import {
 import { personalInfo, projects, skillGroups } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { copyToClipboard } from "@/lib/clipboard";
 import { useToast } from "@/components/ui/Toast";
 import { useScrollToSection } from "@/components/providers/SmoothScrollProvider";
 
@@ -112,12 +113,12 @@ export function HeroBento() {
   const projectCount = useCountUp(projects.length, countInView);
 
   const copyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(personalInfo.email);
+    const copied = await copyToClipboard(personalInfo.email);
+    if (copied) {
       setIsEmailCopied(true);
       showToast("Email copied to clipboard", "success");
       window.setTimeout(() => setIsEmailCopied(false), 2000);
-    } catch {
+    } else {
       showToast("Could not copy email", "error");
     }
   }, [showToast]);

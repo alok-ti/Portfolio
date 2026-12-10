@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 import { useToast } from "@/components/ui/Toast";
+import { copyToClipboard } from "@/lib/clipboard";
 import { useScrollToSection } from "@/components/providers/SmoothScrollProvider";
 
 /* ------------------------------------------------------------
@@ -137,10 +138,10 @@ function CommandPaletteModal({ onClose }: { onClose: () => void }) {
 
     const copyEmail = async () => {
       onClose();
-      try {
-        await navigator.clipboard.writeText(personalInfo.email);
+      const copied = await copyToClipboard(personalInfo.email);
+      if (copied) {
         showToast("Email copied to clipboard", "success");
-      } catch {
+      } else {
         showToast("Could not copy email", "error");
       }
     };
