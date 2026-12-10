@@ -41,20 +41,27 @@ interface CommandOutput {
 const QUICK_COMMANDS = [
   "help",
   "whoami",
+  "neofetch",
   "projects",
   "stack",
   "experience",
   "contact",
+  "site",
   "clear",
 ] as const;
 
 const HELP_ENTRIES: Array<[string, string]> = [
   ["help", "Show this help message"],
-  ["whoami", "Developer bio, philosophy, and location"],
+  ["whoami", "My full profile — bio, philosophy, contact"],
+  ["neofetch", "Your system & browser details (visitor)"],
   ["projects", "Featured projects with stack and impact"],
+  ["project <name>", "Full case study for one project"],
   ["stack", "Categorized technical skills"],
   ["experience", "Work & internship timeline"],
   ["contact", "Email and social links"],
+  ["site", "This site — sections, design & tech"],
+  ["date", "Your local date, time & timezone"],
+  ["resume", "Open my resume"],
   ["clear", "Clear terminal history"],
 ];
 
@@ -64,7 +71,7 @@ const WELCOME_LINES: Array<Pick<TerminalLine, "text" | "tone">> = [
     tone: "accent",
   },
   {
-    text: "Type `help` to see available commands.",
+    text: "Type `neofetch` for your system details, `help` for everything else.",
     tone: "muted",
   },
 ];
@@ -83,7 +90,7 @@ function commandHelp(): CommandOutput {
     lines: [
       { text: "Available commands:", tone: "default" },
       ...HELP_ENTRIES.map(([name, description]) => ({
-        text: `  ${name.padEnd(12, " ")}${description}`,
+        text: `  ${name.padEnd(16, " ")}${description}`,
         tone: "muted" as const,
       })),
     ],
@@ -100,6 +107,242 @@ function commandWhoami(): CommandOutput {
       { text: `philosophy : ${personalInfo.philosophy}`, tone: "muted" },
       { text: `location   : ${personalInfo.location}`, tone: "muted" },
       { text: `status     : ${personalInfo.availabilityStatus}`, tone: "success" },
+      { text: `email      : ${personalInfo.email}`, tone: "default" },
+      { text: `resume     : ${personalInfo.resumeUrl}`, tone: "muted" },
+      { text: `github     : ${socialUrl("GitHub")}`, tone: "muted" },
+      { text: `linkedin   : ${socialUrl("LinkedIn")}`, tone: "muted" },
+      { text: `x          : ${socialUrl("X")}`, tone: "muted" },
+    ],
+  };
+}
+
+/* ------------------------------------------------------------
+ *  Visitor & system introspection (client-side runtime data)
+ * ---------------------------------------------------------- */
+
+interface NavigatorWithExtras extends Navigator {
+  deviceMemory?: number;
+  connection?: { effectiveType?: string };
+}
+
+function parseUserAgent(): { os: string; browser: string } {
+  const ua = navigator.userAgent;
+  let os = "Unknown OS";
+  if (/Windows NT/.test(ua)) os = "Windows";
+  else if (/Android/.test(ua)) os = "Android";
+  else if (/iPhone|iPad|iPod/.test(ua)) os = "iOS / iPadOS";
+  else if (/Mac OS X/.test(ua)) os = "macOS";
+  else if (/Linux/.test(ua)) os = "Linux";
+
+  const edge = ua.match(/Edg\/([\d.]+)/);
+  const chrome = ua.match(/Chrome\/([\d.]+)/);
+  const firefox = ua.match(/Firefox\/([\d.]+)/);
+  const safari = ua.match(/Version\/([\d.]+).*Safari/);
+  const major = (match: RegExpMatchArray | null): string =>
+    match?.[1]?.split(".")[0] ?? "";
+  let browser = "Unknown browser";
+  if (edge) browser = `Edge ${major(edge)}`;
+  else if (chrome) browser = `Chrome ${major(chrome)}`;
+  else if (firefox) browser = `Firefox ${major(firefox)}`;
+  else if (safari) browser = `Safari ${major(safari)}`;
+  return { os, browser };
+}
+
+function gpuRenderer(): string {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl");
+    if (!gl) return "unavailable";
+    const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+    if (debugInfo) {
+      return String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL));
+    }
+    return "masked by browser";
+  } catch {
+    return "unavailable";
+  }
+}
+
+function commandNeofetch(): CommandOutput {
+  const nav = navigator as NavigatorWithExtras;
+  const { os, browser } = parseUserAgent();
+  const timezone =
+    Intl.DateTimeFormat().resolvedOptions().timeZone ?? "unknown";
+  const offsetMinutes = -new Date().getTimezoneOffset();
+  const sign = offsetMinutes >= 0 ? "+" : "-";
+  const offsetHours = String(
+    Math.floor(Math.abs(offsetMinutes) / 60),
+  ).padStart(2, "0");
+  const offsetRemainder = String(Math.abs(offsetMinutes) % 60).padStart(2, "0");
+
+  const rows: Array<[string, string]> = [
+    ["user", `visitor @ ${window.location.host || "portfolio"}`],
+    ["os", os],
+    ["browser", browser],
+    ["gpu", gpuRenderer()],
+    [
+      "resolution",
+      `${window.screen.width}x${window.screen.height} @${window.devicePixelRatio}x`,
+    ],
+    ["viewport", `${window.innerWidth}x${window.innerHeight}`],
+    ["cpu threads", `${nav.hardwareConcurrency ?? "n/a"}`],
+    ["memory", nav.deviceMemory ? `${nav.deviceMemory} GB (approx)` : "n/a"],
+    ["languages", (nav.languages ?? []).join(", ") || nav.language],
+    ["timezone", `${timezone} (UTC${sign}${offsetHours}:${offsetRemainder})`],
+    ["local time", new Date().toLocaleString()],
+    ["connection", nav.connection?.effectiveType ?? "n/a"],
+    ["network", nav.onLine ? "online" : "offline"],
+    [
+      "touch",
+      "ontouchstart" in window || nav.maxTouchPoints > 0 ? "yes" : "no",
+    ],
+    ["cookies", nav.cookieEnabled ? "enabled" : "disabled"],
+    ["color depth", `${window.screen.colorDepth}-bit`],
+    ["referrer", document.referrer || "direct / bookmark"],
+  ];
+
+  return {
+    lines: [
+      { text: "visitor system report", tone: "accent" },
+      { text: "─".repeat(48), tone: "muted" },
+      ...rows.map(([label, value]) => ({
+        text: `${label.padEnd(12, " ")}: ${value}`,
+        tone: "default" as const,
+      })),
+      {
+        text: `${"user agent".padEnd(12, " ")}: ${nav.userAgent}`,
+        tone: "muted" as const,
+      },
+    ],
+  };
+}
+
+function commandProject(query: string): CommandOutput {
+  const needle = query.trim().toLowerCase();
+  if (!needle) {
+    return {
+      lines: [
+        { text: "usage: project <name | number>", tone: "muted" },
+        { text: "", tone: "default" },
+        ...projects.map((project, index) => ({
+          text: `  ${index + 1}. ${project.title}`,
+          tone: "default" as const,
+        })),
+      ],
+    };
+  }
+
+  const project =
+    projects.find((_candidate, index) => String(index + 1) === needle) ??
+    projects.find(
+      (candidate) =>
+        candidate.id === needle ||
+        candidate.title.toLowerCase().includes(needle) ||
+        candidate.category.toLowerCase() === needle,
+    );
+
+  if (!project) {
+    return {
+      lines: [
+        {
+          text: `project not found: '${query.trim()}'. Try \`projects\` to list them.`,
+          tone: "error",
+        },
+      ],
+    };
+  }
+
+  return {
+    lines: [
+      { text: project.title, tone: "accent" },
+      { text: `${project.category} · ${project.year}`, tone: "muted" },
+      { text: "", tone: "default" },
+      { text: project.summary, tone: "default" },
+      { text: "", tone: "default" },
+      { text: `problem      : ${project.problem}`, tone: "default" },
+      { text: `architecture : ${project.architecture}`, tone: "default" },
+      { text: "", tone: "default" },
+      { text: "system layers:", tone: "accent" },
+      ...project.architectureLayers.map((layer) => ({
+        text: `  → ${layer.layer.padEnd(16, " ")}${layer.description} [${layer.tech.join(", ")}]`,
+        tone: "muted" as const,
+      })),
+      { text: "", tone: "default" },
+      { text: `impact       : ${project.engineeringImpact}`, tone: "success" },
+      { text: "challenges & trade-offs:", tone: "accent" },
+      ...project.challenges.map((challenge, index) => ({
+        text: `  ${index + 1}. ${challenge}`,
+        tone: "default" as const,
+      })),
+      { text: "", tone: "default" },
+      { text: `stack        : ${project.techStack.join(" · ")}`, tone: "muted" },
+      { text: `live         : ${project.liveUrl}`, tone: "muted" },
+      { text: `source       : ${project.githubUrl}`, tone: "muted" },
+    ],
+  };
+}
+
+function commandSite(): CommandOutput {
+  return {
+    lines: [
+      { text: "portfolio site — technical sheet", tone: "accent" },
+      { text: "─".repeat(48), tone: "muted" },
+      {
+        text: "sections    : hero · projects · experience · skills · terminal · contact",
+        tone: "default",
+      },
+      {
+        text: "frontend    : Next.js · React · TypeScript · Tailwind CSS v4 · Motion · Lenis",
+        tone: "default",
+      },
+      {
+        text: "design      : Deep Obsidian — bg #09090B · surface #111113 · accent #6366F1",
+        tone: "default",
+      },
+      {
+        text: "motion      : enter (0.22,1,0.36,1) · 150/300/600ms · stagger 60ms",
+        tone: "muted",
+      },
+      {
+        text: "features    : ⌘K palette · spotlight bento · case-study drawer · scroll beam · 3D wireframe VFX",
+        tone: "default",
+      },
+      {
+        text: "backend     : docmind · modelforge · visionqc · fincast — see backend/README.md",
+        tone: "default",
+      },
+      {
+        text: "a11y        : skip link · visible focus rings · reduced-motion · aria-live terminal",
+        tone: "muted",
+      },
+    ],
+  };
+}
+
+function commandDate(): CommandOutput {
+  const now = new Date();
+  const timezone =
+    Intl.DateTimeFormat().resolvedOptions().timeZone ?? "unknown";
+  return {
+    lines: [
+      { text: `local time : ${now.toLocaleString()}`, tone: "default" },
+      { text: `timezone   : ${timezone}`, tone: "muted" },
+      { text: `utc        : ${now.toUTCString()}`, tone: "muted" },
+      { text: `unix (ms)  : ${now.getTime()}`, tone: "muted" },
+    ],
+  };
+}
+
+function commandResume(): CommandOutput {
+  try {
+    window.open(personalInfo.resumeUrl, "_blank", "noopener,noreferrer");
+  } catch {
+    /* Popup blocked — the URL is printed below either way. */
+  }
+  return {
+    lines: [
+      { text: `resume : ${personalInfo.resumeUrl}`, tone: "accent" },
+      { text: "opening in a new tab…", tone: "muted" },
     ],
   };
 }
@@ -192,24 +435,48 @@ function commandNotFound(raw: string): CommandOutput {
 }
 
 function executeCommand(raw: string): CommandOutput | "clear" {
-  const normalized = raw.trim().toLowerCase();
-  switch (normalized) {
+  const trimmed = raw.trim();
+  const normalized = trimmed.toLowerCase();
+  const spaceIndex = normalized.indexOf(" ");
+  const command =
+    spaceIndex === -1 ? normalized : normalized.slice(0, spaceIndex);
+  const argument =
+    spaceIndex === -1 ? "" : trimmed.slice(trimmed.indexOf(" ") + 1);
+
+  switch (command) {
     case "help":
       return commandHelp();
     case "whoami":
+    case "about":
       return commandWhoami();
+    case "neofetch":
+    case "sysinfo":
+    case "system":
+    case "visitor":
+      return commandNeofetch();
     case "projects":
       return commandProjects();
+    case "project":
+    case "p":
+      return commandProject(argument);
     case "stack":
       return commandStack();
     case "experience":
       return commandExperience();
     case "contact":
       return commandContact();
+    case "site":
+    case "status":
+      return commandSite();
+    case "date":
+    case "time":
+      return commandDate();
+    case "resume":
+      return commandResume();
     case "clear":
       return "clear";
     default:
-      return commandNotFound(raw.trim());
+      return commandNotFound(trimmed);
   }
 }
 
