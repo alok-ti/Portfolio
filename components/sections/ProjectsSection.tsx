@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 import ProjectCard from "@/components/ui/ProjectCard";
 import ProjectDrawer from "@/components/ui/ProjectDrawer";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { projects, type Project, type ProjectCategory } from "@/data/portfolio";
 
 const SPRING = { type: "spring", stiffness: 400, damping: 30 } as const;
@@ -52,19 +53,12 @@ export default function ProjectsSection() {
       className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 py-24"
     >
       {/* Section header */}
-      <p className="metric text-xs uppercase tracking-[0.18em] text-accent">
-        Selected Work
-      </p>
-      <h2
-        id="projects-title"
-        className="mt-3 text-3xl font-semibold tracking-tight text-ink"
-      >
-        Featured Engineering Projects
-      </h2>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-        Systems built end to end — each with the problem it solves, how it is
-        architected, and the measurable impact it shipped.
-      </p>
+      <SectionHeading
+        eyebrow="Selected Work"
+        title="Featured Engineering Projects"
+        titleId="projects-title"
+        description="Systems built end to end — each with the problem it solves, how it is architected, and the measurable impact it shipped."
+      />
 
       {/* Filter tabs with sliding active pill */}
       <div

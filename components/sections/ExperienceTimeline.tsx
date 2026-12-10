@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 
 import { experience } from "@/data/portfolio";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const SPRING = { type: "spring", stiffness: 400, damping: 30 } as const;
 const EASE_ENTER = [0.22, 1, 0.36, 1] as const;
@@ -36,19 +37,12 @@ export default function ExperienceTimeline() {
       className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 py-24"
     >
       {/* Section header */}
-      <p className="metric text-xs uppercase tracking-[0.18em] text-accent">
-        Experience &amp; Journey
-      </p>
-      <h2
-        id="experience-title"
-        className="mt-3 text-3xl font-semibold tracking-tight text-ink"
-      >
-        Experience &amp; Journey
-      </h2>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-        Roles and internships where engineering decisions shipped measurable
-        outcomes.
-      </p>
+      <SectionHeading
+        eyebrow="Experience & Journey"
+        title="Experience & Journey"
+        titleId="experience-title"
+        description="Roles and internships where engineering decisions shipped measurable outcomes."
+      />
 
       {/* Timeline track + scroll-linked beam */}
       <div className="relative mt-14">

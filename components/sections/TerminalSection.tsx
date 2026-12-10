@@ -340,7 +340,7 @@ export function TerminalSection() {
       </ul>
 
       {/* Terminal window */}
-      <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-2xl shadow-black/40">
+      <div className="crt-lines mt-4 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-2xl shadow-black/40">
         {/* Window chrome */}
         <div className="flex items-center gap-2 border-b border-hairline px-4 py-3">
           <span className="h-3 w-3 rounded-full bg-red-400/80" aria-hidden="true" />

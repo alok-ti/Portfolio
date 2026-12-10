@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import {
   ArrowUpRight,
   Check,
@@ -14,10 +14,37 @@ import {
 } from "lucide-react";
 import { personalInfo, projects, skillGroups } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { useToast } from "@/components/ui/Toast";
 import { useScrollToSection } from "@/components/providers/SmoothScrollProvider";
 
 const SPRING = { type: "spring", stiffness: 400, damping: 30 } as const;
+const EASE_ENTER = [0.22, 1, 0.36, 1] as const;
+
+/* Count-up for the Projects Shipped metric — starts at the true value
+   (SSR/hydration safe) and animates 0 -> target once it enters view. */
+function useCountUp(target: number, active: boolean): number {
+  const [value, setValue] = useState(target);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    if (!active || startedRef.current) return;
+    startedRef.current = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    setValue(0);
+    const duration = 900;
+    const start = performance.now();
+    let frame = requestAnimationFrame(function tick(now: number) {
+      const progress = Math.min(1, (now - start) / duration);
+      setValue(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, target]);
+
+  return value;
+}
 
 const CATEGORY_ICONS: Record<string, typeof Code> = {
   Languages: Code,
@@ -78,6 +105,9 @@ export function HeroBento() {
   const scrollToSection = useScrollToSection();
 
   const [isEmailCopied, setIsEmailCopied] = useState(false);
+  const countRef = useRef<HTMLSpanElement>(null);
+  const countInView = useInView(countRef, { once: true, margin: "-40px" });
+  const projectCount = useCountUp(projects.length, countInView);
 
   const copyEmail = useCallback(async () => {
     try {
@@ -100,9 +130,18 @@ export function HeroBento() {
   return (
     <section
       id="hero"
-      className="mx-auto flex min-h-dvh w-full max-w-6xl scroll-mt-28 flex-col justify-center px-6 pb-24 pt-28"
+      className="relative mx-auto flex min-h-dvh w-full max-w-6xl scroll-mt-28 flex-col justify-center px-6 pb-24 pt-28"
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+      {/* Ambient texture layer — slow-drifting aurora (Hero/Support/Texture) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="aurora aurora-a" />
+        <div className="aurora aurora-b" />
+        <div className="aurora aurora-c" />
+      </div>
+      <div className="relative grid grid-cols-1 gap-4 md:grid-cols-12">
         {/* ---- Card 1 — Main identity & pitch ---- */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -124,9 +163,41 @@ export function HeroBento() {
                 </p>
 
                 <h1 className="mt-7 max-w-2xl text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl md:text-6xl">
-                  {personalInfo.name}
+                  <span className="text-gradient">
+                    {personalInfo.name.split(" ").map((word, wordIndex) => (
+                      <motion.span
+                        key={`hero-name-${wordIndex}`}
+                        className="mr-[0.28em] inline-block"
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.6,
+                          ease: EASE_ENTER,
+                          delay: 0.1 + wordIndex * 0.06,
+                        }}
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
+                  </span>
                   <span className="block text-muted">
-                    {personalInfo.roleHeadline}
+                    {personalInfo.roleHeadline
+                      .split(" ")
+                      .map((word, wordIndex) => (
+                        <motion.span
+                          key={`hero-role-${wordIndex}`}
+                          className="mr-[0.28em] inline-block"
+                          initial={{ opacity: 0, y: 14 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.6,
+                            ease: EASE_ENTER,
+                            delay: 0.28 + wordIndex * 0.05,
+                          }}
+                        >
+                          {word}
+                        </motion.span>
+                      ))}
                   </span>
                 </h1>
 
@@ -136,15 +207,18 @@ export function HeroBento() {
               </div>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("projects")}
-                  className="glow-accent inline-flex items-center gap-2 rounded-[8px] bg-accent px-6 py-3 text-sm font-semibold text-ink transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
-                >
-                  View Engineering Work
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                <Magnetic className="inline-flex">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("projects")}
+                    className="glow-accent inline-flex items-center gap-2 rounded-[8px] bg-accent px-6 py-3 text-sm font-semibold text-ink transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
+                  >
+                    View Engineering Work
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </Magnetic>
 
+                <Magnetic className="inline-flex">
                 <button
                   type="button"
                   onClick={() => void copyEmail()}
@@ -183,6 +257,7 @@ export function HeroBento() {
                   </span>
                   {isEmailCopied ? "Copied!" : "Copy Email"}
                 </button>
+                </Magnetic>
               </div>
             </div>
           </SpotlightCard>
@@ -202,8 +277,11 @@ export function HeroBento() {
                   <span className="text-xs font-medium text-muted">
                     Projects Shipped
                   </span>
-                  <span className="metric text-sm font-semibold text-ink">
-                    {projects.length}
+                  <span
+                    ref={countRef}
+                    className="metric text-sm font-semibold text-ink"
+                  >
+                    {projectCount}
                   </span>
                 </li>
                 <li className="flex items-baseline justify-between gap-3">
@@ -335,7 +413,7 @@ export function HeroBento() {
               <button
                 type="button"
                 onClick={launchTerminal}
-                className="glow-accent mt-6 inline-flex items-center gap-2.5 rounded-[8px] border border-accent/40 bg-accent/10 px-5 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-accent/20"
+                className="btn-sheen glow-accent mt-6 inline-flex items-center gap-2.5 rounded-[8px] border border-accent/40 bg-accent/10 px-5 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-accent/20"
               >
                 <Terminal className="h-4 w-4 text-accent" aria-hidden="true" />
                 Launch Interactive Terminal

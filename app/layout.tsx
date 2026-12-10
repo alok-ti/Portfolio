@@ -6,6 +6,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { ToastProvider } from "@/components/ui/Toast";
 import { CommandPaletteProvider } from "@/components/navigation/CommandPalette";
 import { Navbar } from "@/components/navigation/Navbar";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { personalInfo } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -64,6 +65,40 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+/* Structured data — Person + WebSite + WebPage graph (JSON-LD). */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "#person",
+      name: personalInfo.name,
+      jobTitle: personalInfo.roleHeadline,
+      description: personalInfo.shortBio,
+      email: personalInfo.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: personalInfo.location,
+      },
+      sameAs: personalInfo.socials.map((social) => social.url),
+    },
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      name: personalInfo.name,
+      description: personalInfo.shortBio,
+      publisher: { "@id": "#person" },
+    },
+    {
+      "@type": "WebPage",
+      name: `${personalInfo.name} — ${personalInfo.roleHeadline}`,
+      description: personalInfo.shortBio,
+      isPartOf: { "@id": "#website" },
+      about: { "@id": "#person" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -80,6 +115,17 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
+        {/* Film-grain texture layer — static, pointer-transparent */}
+        <div aria-hidden="true" className="grain-overlay" />
+        {/* Reading progress bar */}
+        <ScrollProgress />
+        {/* Structured data (JSON-LD) for search engines */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <SmoothScrollProvider>
           <ToastProvider>
             <CommandPaletteProvider>

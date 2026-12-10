@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { skillGroups, type SkillCategory } from "@/data/portfolio";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const EASE_ENTER = [0.22, 1, 0.36, 1] as const;
 const STAGGER = 0.06;
@@ -60,18 +61,12 @@ export default function SkillsSection() {
       className="mx-auto w-full max-w-5xl scroll-mt-28 px-6 py-24"
     >
       {/* Section header */}
-      <p className="metric text-xs uppercase tracking-[0.18em] text-accent">
-        Skills
-      </p>
-      <h2
-        id="skills-title"
-        className="mt-3 text-3xl font-semibold tracking-tight text-ink"
-      >
-        Technical Arsenal
-      </h2>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-        The categorized stack I reach for when building production systems.
-      </p>
+      <SectionHeading
+        eyebrow="Skills"
+        title="Technical Arsenal"
+        titleId="skills-title"
+        description="The categorized stack I reach for when building production systems."
+      />
 
       {/* 2x2 bento grid of skill groups */}
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
