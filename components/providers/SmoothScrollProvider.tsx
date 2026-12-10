@@ -1,8 +1,45 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { MotionConfig } from "motion/react";
 import Lenis from "lenis";
+
+const LenisContext = createContext<Lenis | null>(null);
+
+/**
+ * Access the shared lenis instance (null when reduced-motion is on).
+ */
+export function useLenis(): Lenis | null {
+  return useContext(LenisContext);
+}
+
+/**
+ * Imperative section navigation that works with or without lenis.
+ * Falls back to a plain jump under reduced motion.
+ */
+export function useScrollToSection(): (sectionId: string) => void {
+  const lenis = useLenis();
+
+  return useCallback(
+    (sectionId: string) => {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -112 });
+      } else {
+        target.scrollIntoView({ block: "start" });
+      }
+    },
+    [lenis],
+  );
+}
 
 /**
  * SmoothScrollProvider
@@ -21,6 +58,8 @@ import Lenis from "lenis";
  * motion vocabulary in `app/globals.css`.
  */
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
+
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -33,6 +72,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       smoothWheel: true,
       touchMultiplier: 1.5,
     });
+    setLenisInstance(lenis);
 
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
@@ -44,6 +84,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         // User enabled reduced motion mid-session: stop inertial scrolling.
         cancelAnimationFrame(frame);
         lenis.destroy();
+        setLenisInstance(null);
       }
     };
 
@@ -53,8 +94,13 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       motionQuery.removeEventListener("change", handleMotionPreferenceChange);
       cancelAnimationFrame(frame);
       lenis.destroy();
+      setLenisInstance(null);
     };
   }, []);
 
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LenisContext.Provider value={lenisInstance}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LenisContext.Provider>
+  );
 }

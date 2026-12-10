@@ -3,6 +3,9 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { ToastProvider } from "@/components/ui/Toast";
+import { CommandPaletteProvider } from "@/components/navigation/CommandPalette";
+import { Navbar } from "@/components/navigation/Navbar";
 import { personalInfo } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -61,7 +64,14 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SmoothScrollProvider>
+          <ToastProvider>
+            <CommandPaletteProvider>
+              <Navbar />
+              {children}
+            </CommandPaletteProvider>
+          </ToastProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );
