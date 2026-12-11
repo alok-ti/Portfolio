@@ -38,7 +38,7 @@ export default function TopBar({ onHome }: TopBarProps) {
       <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/70 px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur-[12px]">
         <span
           aria-hidden="true"
-          className="h-2 w-2 rounded-full bg-emerald-500"
+          className="sonar-dot h-2 w-2 rounded-full bg-emerald-500"
         />
         {personalInfo.availabilityStatus}
       </span>

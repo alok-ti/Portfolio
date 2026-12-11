@@ -247,3 +247,147 @@
     animation: none;
   }
 }
+
+/* ============================================================
+   Hero micro-interactions
+   ============================================================ */
+
+/* 👋 two-beat wave (transform-origin per spec) */
+@keyframes wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(15deg);
+  }
+  40% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(12deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+}
+.wave-animate {
+  animation: wave 1.15s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* Name hover — underline sweep (GPU transform only) */
+.name-sweep {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+.name-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2563eb, #6366f1);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ease-signature);
+}
+.name-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+/* Headline specular shimmer — slow polished-metal light sweep */
+.shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #0f172a 0%,
+    #0f172a 38%,
+    #2563eb 50%,
+    #6366f1 58%,
+    #0f172a 70%,
+    #0f172a 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 7s linear infinite;
+}
+.headline-block:hover .shimmer-text {
+  animation-play-state: paused;
+}
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -130% 0;
+  }
+}
+
+/* "ship." — soft highlight glow reveal */
+.ship-glow {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  background: linear-gradient(100deg, #2563eb, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ship-glow::after {
+  content: "";
+  position: absolute;
+  inset: -8% -10%;
+  z-index: -1;
+  border-radius: 10px;
+  background: radial-gradient(
+    closest-side,
+    rgba(37, 99, 235, 0.22),
+    transparent
+  );
+  animation: ship-glow-in 1.1s var(--ease-signature) 0.85s both;
+}
+@keyframes ship-glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Status pill — pulsing sonar ring on the availability dot */
+.sonar-dot {
+  position: relative;
+  display: inline-block;
+}
+.sonar-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.45);
+  animation: sonar-ring 2.2s ease-out infinite;
+}
+@keyframes sonar-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
