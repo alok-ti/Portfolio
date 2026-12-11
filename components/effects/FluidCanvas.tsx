@@ -5,34 +5,37 @@ import { createFluidSimulation, type FluidSimulation } from "./fluid-simulation"
 import { create2DFallback, type Fallback2D } from "./fluid-fallback";
 
 /**
- * FluidCanvas — full-screen fixed WebGL fluid cursor background
- * (Navier-Stokes dye splats on a pure white page, alpha-blended pastel
- * palette that swirls with pointer velocity and fades in ~2s).
+ * FluidCanvas — high-density multi-colour fluid cursor background.
  *
- * Behaviour:
- *  - pointermove / touchmove on window drive velocity + colour splats;
- *  - a subtle scripted auto-swirl plays on load so the effect is
- *    visible before the user moves;
- *  - DPR capped at 2, RAF pauses when the tab is hidden, and the whole
- *    effect is disabled under prefers-reduced-motion;
- *  - Canvas 2D fallback when WebGL is unavailable.
+ * Every gesture paints a 2–3 hue "ribbon" (adjacent + complementary
+ * palette colours at slight offsets) so a single swipe becomes a vivid
+ * holographic swirl on pure white. Hue phase drifts with time, direction
+ * and speed; fast moves widen and brighten the splashes and strengthen
+ * vorticity confinement. Clicks/taps bloom; page load plays a lush
+ * auto-swirl. DPR capped at 2, pauses when hidden, disabled under
+ * prefers-reduced-motion, Canvas 2D fallback without WebGL.
  */
 
 type Engine = FluidSimulation | Fallback2D;
 
-/** Pastel-to-luminous palette: cyan, electric blue, soft violet, pink,
- * coral, mint. */
+/** 12-colour iridescent aurora palette (spec). */
 const PALETTE: Array<[number, number, number]> = [
-  [0.13, 0.83, 0.93], // cyan
-  [0.23, 0.51, 0.96], // electric blue
-  [0.65, 0.55, 0.98], // soft violet
-  [0.96, 0.45, 0.71], // pink / magenta
-  [0.98, 0.45, 0.45], // coral
-  [0.2, 0.83, 0.6], // mint
+  [0.024, 0.714, 0.831], // Electric Cyan #06B6D4
+  [0.145, 0.388, 0.922], // Cobalt Blue #2563EB
+  [0.31, 0.275, 0.898], // Royal Indigo #4F46E5
+  [0.486, 0.227, 0.929], // Ultraviolet #7C3AED
+  [0.753, 0.149, 0.827], // Orchid Purple #C026D3
+  [0.925, 0.286, 0.6], // Hot Magenta #EC4899
+  [0.984, 0.447, 0.522], // Coral Rose #FB7185
+  [0.976, 0.451, 0.086], // Sunset Tangerine #F97316
+  [0.961, 0.62, 0.043], // Golden Amber #F59E0B
+  [0.518, 0.8, 0.086], // Acid Lime #84CC16
+  [0.063, 0.725, 0.506], // Neon Mint #10B981
+  [0.078, 0.722, 0.651], // Turquoise Teal #14B8A6
 ];
 
 const SPLAT_FORCE = 5200;
-const AUTO_SWIRL_DURATION = 1.9;
+const AUTO_SWIRL_DURATION = 2.2;
 
 export default function FluidCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -48,19 +51,59 @@ export default function FluidCanvas() {
       createFluidSimulation(canvas) ?? create2DFallback(canvas);
     if (!engine) return;
 
-    // DPR cap at 2 + initial sizing.
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.floor(canvas.clientWidth * dpr);
     canvas.height = Math.floor(canvas.clientHeight * dpr);
     engine.resize();
 
-    let colorIndex = 0;
-    const nextColor = (): [number, number, number] => {
-      colorIndex = (colorIndex + 1) % PALETTE.length;
-      return PALETTE[colorIndex] ?? [0.13, 0.83, 0.93];
+    // Hue phase — advances with time, direction and speed (spec 2c).
+    let huePhase = 0;
+    let smoothedSpeed = 0;
+
+    const paletteColor = (offset: number): [number, number, number] => {
+      const index = ((Math.floor(huePhase) + offset) % PALETTE.length + PALETTE.length) % PALETTE.length;
+      return PALETTE[index] ?? [0.024, 0.714, 0.831];
     };
 
-    // ---- Pointer / touch splats ----
+    /**
+     * Multi-hue ribbon — 3 slightly offset micro-splats with adjacent
+     * and complementary hues so one swipe paints a holographic swirl.
+     */
+    const emitRibbon = (
+      x: number,
+      y: number,
+      dx: number,
+      dy: number,
+      speed: number,
+    ) => {
+      const boost = Math.min(speed * 5, 1.2);
+      const spread = 0.003 + speed * 0.1;
+      const magnitude = Math.hypot(dx, dy) || 1;
+      const perpX = -dy / magnitude;
+      const perpY = dx / magnitude;
+      const radiusScale = 1 + boost * 0.9;
+      const baseAlpha = Math.min(0.3 + speed * 1.8, 0.52);
+
+      for (let i = 0; i < 3; i += 1) {
+        // hue offsets: 0 = base, +1 = adjacent, +6 = complementary.
+        const hueOffset = i === 0 ? 0 : i === 1 ? 1 : 6;
+        const offset = (i - 1) * spread;
+        engine!.splat(
+          x + perpX * offset,
+          y + perpY * offset,
+          dx * (1 + i * 0.12),
+          dy * (1 + i * 0.12),
+          paletteColor(hueOffset),
+          baseAlpha * (i === 0 ? 1 : 0.62),
+          radiusScale,
+        );
+      }
+
+      // Faster gestures: wider, brighter splash + stronger curl (spec 2c).
+      engine!.setTurbulence(boost);
+    };
+
+    // ---- Pointer / touch ribbons ----
     let lastX = 0.5;
     let lastY = 0.5;
     let hasPointer = false;
@@ -68,18 +111,47 @@ export default function FluidCanvas() {
     const splatFrom = (clientX: number, clientY: number) => {
       const x = clientX / Math.max(window.innerWidth, 1);
       const y = 1 - clientY / Math.max(window.innerHeight, 1);
-      const dx = (x - lastX) * SPLAT_FORCE;
-      const dy = (y - lastY) * SPLAT_FORCE;
-      const speed = Math.hypot(x - lastX, y - lastY);
+      const rawDx = x - lastX;
+      const rawDy = y - lastY;
+      const speed = Math.hypot(rawDx, rawDy);
       lastX = x;
       lastY = y;
       if (!hasPointer) {
         hasPointer = true;
         return;
       }
-      if (speed < 0.001) return;
-      const alpha = Math.min(0.16 + speed * 2.2, 0.4);
-      engine.splat(x, y, dx, dy, nextColor(), alpha);
+      if (speed < 0.0008) return;
+
+      const dx = rawDx * SPLAT_FORCE;
+      const dy = rawDy * SPLAT_FORCE;
+
+      // Hue phase: time drift + direction + speed.
+      const angle = Math.atan2(rawDy, rawDx);
+      huePhase += 0.55 + speed * 6 + (angle + Math.PI) * 0.25;
+      smoothedSpeed = smoothedSpeed * 0.82 + speed * 0.18;
+
+      emitRibbon(x, y, dx, dy, speed);
+    };
+
+    // ---- Click / tap bloom (spec 3a) ----
+    const bloom = (clientX: number, clientY: number) => {
+      const x = clientX / Math.max(window.innerWidth, 1);
+      const y = 1 - clientY / Math.max(window.innerHeight, 1);
+      huePhase += 3.5;
+      for (let i = 0; i < 6; i += 1) {
+        const angle = (i / 6) * Math.PI * 2;
+        engine!.splat(
+          x,
+          y,
+          Math.cos(angle) * 460,
+          Math.sin(angle) * 460,
+          paletteColor(i * 2),
+          0.5,
+          2.4,
+        );
+      }
+      engine!.splat(x, y, 0, 0, paletteColor(0), 0.55, 3);
+      engine!.setTurbulence(1.1);
     };
 
     const onMouseMove = (event: MouseEvent) => splatFrom(event.clientX, event.clientY);
@@ -87,22 +159,40 @@ export default function FluidCanvas() {
       const touch = event.touches[0];
       if (touch) splatFrom(touch.clientX, touch.clientY);
     };
+    const onMouseDown = (event: MouseEvent) => bloom(event.clientX, event.clientY);
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (touch) bloom(touch.clientX, touch.clientY);
+    };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("mousedown", onMouseDown, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
 
-    // ---- Subtle auto-swirl on load (visible before the user moves) ----
+    // ---- Lush multi-colour auto-swirl on load (spec 3b) ----
     const startTime = performance.now();
     const autoSwirl = (now: number) => {
       const elapsed = (now - startTime) / 1000;
       if (elapsed >= AUTO_SWIRL_DURATION) return;
-      const t = elapsed * 2.1;
+      const t = elapsed * 2.2;
       const fade = 1 - elapsed / AUTO_SWIRL_DURATION;
-      const x = 0.5 + 0.17 * Math.sin(t * 1.35) * fade;
-      const y = 0.52 + 0.13 * Math.sin(t * 2.1 + 1.2) * fade;
-      const dx = 260 * Math.cos(t * 1.35) * fade;
-      const dy = 200 * Math.cos(t * 2.1 + 1.2) * fade;
-      engine.splat(x, y, dx, dy, nextColor(), 0.14 * fade + 0.05);
+      const x = 0.5 + 0.19 * Math.sin(t * 1.3) * fade;
+      const y = 0.52 + 0.15 * Math.sin(t * 2 + 1.2) * fade;
+      const dx = 320 * Math.cos(t * 1.3) * fade;
+      const dy = 250 * Math.cos(t * 2 + 1.2) * fade;
+      huePhase += 0.9;
+      for (let i = 0; i < 3; i += 1) {
+        engine!.splat(
+          x + (i - 1) * 0.008,
+          y + (i - 1) * 0.006,
+          dx * (1 + i * 0.14),
+          dy * (1 + i * 0.14),
+          paletteColor(i * 2),
+          0.19 * fade + 0.07,
+          1.7,
+        );
+      }
     };
 
     // ---- RAF loop (pauses when the tab is hidden) ----
@@ -115,6 +205,9 @@ export default function FluidCanvas() {
       const dt = Math.min((now - lastTime) / 1000, 1 / 30);
       lastTime = now;
       autoSwirl(now);
+      huePhase += dt * 0.35;
+      smoothedSpeed *= 0.97;
+      engine.setTurbulence(Math.min(smoothedSpeed * 5, 1.1));
       engine.step(dt);
       engine.render();
       frame = requestAnimationFrame(loop);
@@ -141,6 +234,8 @@ export default function FluidCanvas() {
       cancelAnimationFrame(frame);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
       engine.dispose();

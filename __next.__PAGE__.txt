@@ -1,52 +1,34 @@
 1:"$Sreact.fragment"
-2:"/Portfolio/_next/static/chunks/052fpxx5tc578.js"
-3:"/Portfolio/_next/static/chunks/418kwp8rnqjtv.js"
+2:"/Portfolio/_next/static/chunks/0-aj3jdk5gq6q.js"
+3:"/Portfolio/_next/static/chunks/2rmq8eswgo1ml.js"
 4:"/Portfolio/_next/static/chunks/31kvrbru7qf20.js"
-5:I[98792,["$2","$3","$4"],"default"]
-7:I[80809,["$2","$3","$4"],"ToastProvider"]
-8:I[39756,["$2","$3","$4"],"default"]
-9:I[37457,["$2","$3","$4"],"default"]
-d:I[47257,["$2","$3","$4"],"ClientPageRoot"]
-e:"/Portfolio/_next/static/chunks/3skafnoz88fpi.js"
-f:I[31713,["$2","$3","$4","$e"],"default"]
-12:I[97367,["$2","$3","$4"],"OutletBoundary"]
-13:"$Sreact.suspense"
-16:"ViewportBoundary"
-17:I[97367,["$2","$3","$4"],"$16"]
-18:"MetadataBoundary"
-19:I[97367,["$2","$3","$4"],"$18"]
-:HL["/Portfolio/_next/static/chunks/0_x3ozn3w9hyg.css","style"]
-6:T5a6,{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"#person","name":"Alok Tiwari","jobTitle":"AI/ML Engineer","description":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick.","email":"hello@aloktiwari.dev","address":{"@type":"PostalAddress","addressLocality":"Indore, India"},"sameAs":["https://github.com/alok-ti","https://www.linkedin.com/in/alok-tiwari","https://x.com/alok_tiwari"]},{"@type":"WebSite","@id":"#website","name":"Alok Tiwari","description":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick.","publisher":{"@id":"#person"}},{"@type":"WebPage","name":"Alok Tiwari — AI/ML Engineer","description":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick.","isPartOf":{"@id":"#website"},"about":{"@id":"#person"}}]}b:X
-c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{"Component":"$f","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@10","$@11"]}}],[["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/3skafnoz88fpi.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$b"}}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/0_x3ozn3w9hyg.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/052fpxx5tc578.js","async":true}],["$","script","script-1",{"src":"/Portfolio/_next/static/chunks/418kwp8rnqjtv.js","async":true}],["$","script","script-2",{"src":"/Portfolio/_next/static/chunks/31kvrbru7qf20.js","async":true}]],["$","html",null,{"lang":"en","className":"Ur3q_a_variable iaM1Ya_variable","suppressHydrationWarning":true,"children":["$","body",null,{"className":"bg-background font-sans text-ink antialiased","children":[["$","a",null,{"href":"#main","className":"skip-link","children":"Skip to main content"}],["$","$L5",null,{}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$6"}}],["$","$L7",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Alok Tiwari — AI/ML Engineer"}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e"]}]}],null]}],"$L2f"]}],"p":"$@30","v":null,"s":"$b"}},"u":"$@31","b":"q1_ScKRrp9UajaZxq7i3O"}
-10:{}
-11:"$c:0:1:d:r:props:children:0:props:serverProvidedParams:params"
-14:null
-1a:["$","meta","1",{"name":"description","content":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick."}]
-1b:["$","meta","2",{"name":"application-name","content":"Portfolio"}]
-1c:["$","meta","3",{"name":"author","content":"Alok Tiwari"}]
-1d:["$","meta","4",{"name":"keywords","content":"Software Engineer,Portfolio,Full-Stack Developer,Alok Tiwari"}]
-1e:["$","meta","5",{"name":"creator","content":"Alok Tiwari"}]
-1f:["$","meta","6",{"name":"robots","content":"index, follow"}]
-20:["$","link","7",{"rel":"canonical","href":"https://alok-ti.github.io/Portfolio/"}]
-21:["$","meta","8",{"property":"og:title","content":"Alok Tiwari — AI/ML Engineer"}]
-22:["$","meta","9",{"property":"og:description","content":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick."}]
-23:["$","meta","10",{"property":"og:url","content":"https://alok-ti.github.io/Portfolio/"}]
-24:["$","meta","11",{"property":"og:site_name","content":"Alok Tiwari"}]
-25:["$","meta","12",{"property":"og:locale","content":"en_US"}]
-26:["$","meta","13",{"property":"og:image","content":"https://alok-ti.github.io/Portfolio/og.png"}]
-27:["$","meta","14",{"property":"og:image:width","content":"1200"}]
-28:["$","meta","15",{"property":"og:image:height","content":"630"}]
-29:["$","meta","16",{"property":"og:image:alt","content":"Alok Tiwari — portfolio preview"}]
-2a:["$","meta","17",{"property":"og:type","content":"website"}]
-2b:["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}]
-2c:["$","meta","19",{"name":"twitter:title","content":"Alok Tiwari — AI/ML Engineer"}]
-2d:["$","meta","20",{"name":"twitter:description","content":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick."}]
-2e:["$","meta","21",{"name":"twitter:image","content":"https://alok-ti.github.io/Portfolio/og.png"}]
-2f:["$","meta",null,{"name":"next-size-adjust","content":""}]
-b:300
-31:true
-b:C
-a:"$undefined"
-30:"$undefined"
-15:"$undefined"
+5:"/Portfolio/_next/static/chunks/418kwp8rnqjtv.js"
+6:I[98792,["$2","$3","$4","$5"],"default"]
+8:I[80809,["$2","$3","$4","$5"],"ToastProvider"]
+9:I[39756,["$2","$3","$4","$5"],"default"]
+a:I[37457,["$2","$3","$4","$5"],"default"]
+e:I[47257,["$2","$3","$4","$5"],"ClientPageRoot"]
+f:"/Portfolio/_next/static/chunks/25bw7k22kgm08.js"
+10:I[31713,["$2","$3","$4","$5","$f"],"default"]
+13:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2","$3","$4","$5"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2","$3","$4","$5"],"$19"]
+:HL["/Portfolio/_next/static/chunks/1xyllc6j033ki.css","style"]
+7:T5a6,{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"#person","name":"Alok Tiwari","jobTitle":"AI/ML Engineer","description":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick.","email":"hello@aloktiwari.dev","address":{"@type":"PostalAddress","addressLocality":"Indore, India"},"sameAs":["https://github.com/alok-ti","https://www.linkedin.com/in/alok-tiwari","https://x.com/alok_tiwari"]},{"@type":"WebSite","@id":"#website","name":"Alok Tiwari","description":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick.","publisher":{"@id":"#person"}},{"@type":"WebPage","name":"Alok Tiwari — AI/ML Engineer","description":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick.","isPartOf":{"@id":"#website"},"about":{"@id":"#person"}}]}c:X
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Le",null,{"Component":"$10","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@11","$@12"]}}],[["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/25bw7k22kgm08.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$c"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/1xyllc6j033ki.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/0-aj3jdk5gq6q.js","async":true}],["$","script","script-1",{"src":"/Portfolio/_next/static/chunks/2rmq8eswgo1ml.js","async":true}],["$","script","script-2",{"src":"/Portfolio/_next/static/chunks/31kvrbru7qf20.js","async":true}],["$","script","script-3",{"src":"/Portfolio/_next/static/chunks/418kwp8rnqjtv.js","async":true}]],["$","html",null,{"lang":"en","className":"Ur3q_a_variable iaM1Ya_variable","suppressHydrationWarning":true,"children":["$","body",null,{"className":"bg-background font-sans text-ink antialiased","children":[["$","a",null,{"href":"#main","className":"skip-link","children":"Skip to main content"}],["$","$L6",null,{}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$7"}}],["$","$L8",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L1a",null,{"children":["$L1b","$L1c"]}],"$L1d"]}],"p":"$@1e","v":null,"s":"$c"}},"u":"$@1f","b":"4xqcUSCEkV3PdhbauMi9v"}
+11:{}
+12:"$d:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+15:null
+1b:["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Alok Tiwari — AI/ML Engineer"}],["$","meta","1",{"name":"description","content":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick."}],["$","meta","2",{"name":"application-name","content":"Portfolio"}],["$","meta","3",{"name":"author","content":"Alok Tiwari"}],["$","meta","4",{"name":"keywords","content":"Software Engineer,Portfolio,Full-Stack Developer,Alok Tiwari"}],["$","meta","5",{"name":"creator","content":"Alok Tiwari"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://alok-ti.github.io/Portfolio/"}],["$","meta","8",{"property":"og:title","content":"Alok Tiwari — AI/ML Engineer"}],["$","meta","9",{"property":"og:description","content":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick."}],["$","meta","10",{"property":"og:url","content":"https://alok-ti.github.io/Portfolio/"}],["$","meta","11",{"property":"og:site_name","content":"Alok Tiwari"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://alok-ti.github.io/Portfolio/og.png"}],["$","meta","14",{"property":"og:image:width","content":"1200"}],["$","meta","15",{"property":"og:image:height","content":"630"}],["$","meta","16",{"property":"og:image:alt","content":"Alok Tiwari — portfolio preview"}],["$","meta","17",{"property":"og:type","content":"website"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Alok Tiwari — AI/ML Engineer"}],["$","meta","20",{"name":"twitter:description","content":"AI/ML engineer building end-to-end machine learning systems — data pipelines, model training, and production inference that holds up under real traffic. I optimize for models that survive contact with production: grounded evaluations, honest metrics, and latency budgets that stick."}],["$","meta","21",{"name":"twitter:image","content":"https://alok-ti.github.io/Portfolio/og.png"}]]}]}]
+1c:null
+1d:["$","meta",null,{"name":"next-size-adjust","content":""}]
+c:300
+1f:true
+c:C
+b:"$undefined"
+1e:"$undefined"
+16:"$undefined"

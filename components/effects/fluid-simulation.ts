@@ -25,11 +25,14 @@ import {
 const SIM_RESOLUTION = 160;
 const DYE_RESOLUTION = 720;
 const PRESSURE_ITERATIONS = 18;
-const CURL_STRENGTH = 26;
+const CURL_STRENGTH = 28;
 const VELOCITY_DISSIPATION = 0.35;
-/** Dye fades to ~3% in ≈2s (exp(-1.8·t)) — the 1.5–2.5s window. */
-const DYE_DISSIPATION = 1.8;
+/** Dye lingers ~3–4s (exp(-0.95·t) ≈ 4% at t=3.5s) before dissolving to white. */
+const DYE_DISSIPATION = 0.95;
 const PRESSURE_DECAY = 0.8;
+/** Splat radii are ~1.8× the classic sim values for high-density trails. */
+const VELOCITY_SPLAT_RADIUS = 0.00072;
+const DYE_SPLAT_RADIUS = 0.00198;
 
 interface Program {
   program: WebGLProgram;
@@ -52,7 +55,17 @@ interface DoubleFBO {
 }
 
 export interface FluidSimulation {
-  splat: (x: number, y: number, dx: number, dy: number, color: [number, number, number], alpha: number) => void;
+  splat: (
+    x: number,
+    y: number,
+    dx: number,
+    dy: number,
+    color: [number, number, number],
+    alpha: number,
+    radiusScale?: number,
+  ) => void;
+  /** Extra vorticity confinement for fast gestures (0..~1.2). */
+  setTurbulence: (value: number) => void;
   step: (dt: number) => void;
   render: () => void;
   resize: () => void;
@@ -308,6 +321,8 @@ export function createFluidSimulation(
 
   // ---- Public API ----
 
+  let turbulence = 0;
+
   function splat(
     x: number,
     y: number,
@@ -315,6 +330,7 @@ export function createFluidSimulation(
     dy: number,
     color: [number, number, number],
     alpha: number,
+    radiusScale = 1,
   ): void {
     // Velocity splat
     useProgram(splatProgram!);
@@ -324,7 +340,10 @@ export function createFluidSimulation(
     gl!.uniform1f(splatProgram!.uniforms["aspectRatio"] ?? null, canvas.width / Math.max(canvas.height, 1));
     gl!.uniform2f(splatProgram!.uniforms["point"] ?? null, x, y);
     gl!.uniform4f(splatProgram!.uniforms["color"] ?? null, dx, dy, 0, 0);
-    gl!.uniform1f(splatProgram!.uniforms["radius"] ?? null, 0.0004);
+    gl!.uniform1f(
+      splatProgram!.uniforms["radius"] ?? null,
+      VELOCITY_SPLAT_RADIUS * radiusScale,
+    );
     blit(velocity.write);
     velocity.swap();
 
@@ -336,10 +355,17 @@ export function createFluidSimulation(
       color[2] * alpha,
       alpha,
     );
-    gl!.uniform1f(splatProgram!.uniforms["radius"] ?? null, 0.0011);
+    gl!.uniform1f(
+      splatProgram!.uniforms["radius"] ?? null,
+      DYE_SPLAT_RADIUS * radiusScale,
+    );
     gl!.bindTexture(gl!.TEXTURE_2D, dye.read.texture);
     blit(dye.write);
     dye.swap();
+  }
+
+  function setTurbulence(value: number): void {
+    turbulence = Math.max(0, Math.min(value, 1.2));
   }
 
   function step(dt: number): void {
@@ -360,7 +386,10 @@ export function createFluidSimulation(
     gl!.bindTexture(gl!.TEXTURE_2D, velocity.read.texture);
     gl!.activeTexture(gl!.TEXTURE1);
     gl!.bindTexture(gl!.TEXTURE_2D, curl.texture);
-    gl!.uniform1f(vorticityProgram!.uniforms["curl"] ?? null, CURL_STRENGTH);
+    gl!.uniform1f(
+      vorticityProgram!.uniforms["curl"] ?? null,
+      CURL_STRENGTH * (1 + turbulence),
+    );
     gl!.uniform1f(vorticityProgram!.uniforms["dt"] ?? null, dt);
     blit(velocity.write);
     velocity.swap();
@@ -449,5 +478,5 @@ export function createFluidSimulation(
     gl!.getExtension("WEBGL_lose_context")?.loseContext();
   }
 
-  return { splat, step, render, resize, dispose };
+  return { splat, setTurbulence, step, render, resize, dispose };
 }

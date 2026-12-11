@@ -5,7 +5,16 @@
  */
 
 export interface Fallback2D {
-  splat: (x: number, y: number, dx: number, dy: number, color: [number, number, number], alpha: number) => void;
+  splat: (
+    x: number,
+    y: number,
+    dx: number,
+    dy: number,
+    color: [number, number, number],
+    alpha: number,
+    radiusScale?: number,
+  ) => void;
+  setTurbulence: (value: number) => void;
   step: (dt: number) => void;
   render: () => void;
   resize: () => void;
@@ -39,17 +48,20 @@ export function create2DFallback(canvas: HTMLCanvasElement): Fallback2D | null {
   resize();
 
   return {
-    splat(x, y, dx, dy, color, alpha) {
+    splat(x, y, dx, dy, color, alpha, radiusScale = 1) {
       if (blobs.length >= MAX_BLOBS) blobs.shift();
       blobs.push({
         x: x * canvas.width,
         y: (1 - y) * canvas.height,
         vx: dx * canvas.width * 0.02,
         vy: -dy * canvas.height * 0.02,
-        radius: Math.min(canvas.width, canvas.height) * 0.06,
+        radius: Math.min(canvas.width, canvas.height) * 0.06 * radiusScale,
         color,
-        alpha: alpha * 0.8,
+        alpha: alpha * 0.9,
       });
+    },
+    setTurbulence() {
+      // 2D fallback has no solver — velocity drift is already decorative.
     },
     step(dt) {
       for (const blob of blobs) {
@@ -58,7 +70,7 @@ export function create2DFallback(canvas: HTMLCanvasElement): Fallback2D | null {
         blob.vx *= 0.985;
         blob.vy *= 0.985;
         blob.radius *= 1 + 0.25 * dt;
-        blob.alpha *= Math.exp(-1.8 * dt);
+        blob.alpha *= Math.exp(-0.95 * dt);
       }
       while (blobs.length > 0 && (blobs[0]?.alpha ?? 0) < 0.01) blobs.shift();
     },
