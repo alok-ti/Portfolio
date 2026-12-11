@@ -5,6 +5,13 @@ const sharedConfig: NextConfig = {
   reactStrictMode: true,
   // Allow the sandbox live-preview proxy host in dev mode.
   allowedDevOrigins: ["*.e2b.app"],
+  // Static export — GitHub Pages serves the exported `out/` directory.
+  output: "export",
+  // Project pages live at https://<user>.github.io/Portfolio — asset and
+  // link prefixes come from the deploy environment ("" locally).
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
+  // `next/image` optimization needs a server; export requires unoptimized.
+  images: { unoptimized: true },
 };
 
 const devConfig: NextConfig = {
