@@ -16,6 +16,7 @@ import {
   curlShader,
   displayShader,
   divergenceShader,
+  dyeSplatShader,
   gradientSubtractShader,
   pressureShader,
   splatShader,
@@ -25,14 +26,15 @@ import {
 const SIM_RESOLUTION = 160;
 const DYE_RESOLUTION = 720;
 const PRESSURE_ITERATIONS = 18;
-const CURL_STRENGTH = 28;
+/** Strong vorticity so different hues twist and ribbon like liquid marble. */
+const CURL_STRENGTH = 34;
 const VELOCITY_DISSIPATION = 0.35;
-/** Dye lingers ~3–4s (exp(-0.95·t) ≈ 4% at t=3.5s) before dissolving to white. */
-const DYE_DISSIPATION = 0.95;
+/** Dye lingers ~4–5s (exp(-0.75·t) ≈ 3% at t=4.6s) before dissolving to white. */
+const DYE_DISSIPATION = 0.75;
 const PRESSURE_DECAY = 0.8;
-/** Splat radii are ~1.8× the classic sim values for high-density trails. */
-const VELOCITY_SPLAT_RADIUS = 0.00072;
-const DYE_SPLAT_RADIUS = 0.00198;
+/** Large splat radii — rich tapestry coverage on the white canvas. */
+const VELOCITY_SPLAT_RADIUS = 0.0009;
+const DYE_SPLAT_RADIUS = 0.0026;
 
 interface Program {
   program: WebGLProgram;
@@ -199,6 +201,7 @@ export function createFluidSimulation(
   const copyProgram = createProgram(gl, baseVertexShader, copyShader);
   const clearProgram = createProgram(gl, baseVertexShader, clearShader);
   const splatProgram = createProgram(gl, baseVertexShader, splatShader);
+  const dyeSplatProgram = createProgram(gl, baseVertexShader, dyeSplatShader);
   const advectionProgram = createProgram(gl, baseVertexShader, advectionShader);
   const divergenceProgram = createProgram(gl, baseVertexShader, divergenceShader);
   const curlProgram = createProgram(gl, baseVertexShader, curlShader);
@@ -208,7 +211,7 @@ export function createFluidSimulation(
   const displayProgram = createProgram(gl, baseVertexShader, displayShader);
 
   const programs = [
-    copyProgram, clearProgram, splatProgram, advectionProgram,
+    copyProgram, clearProgram, splatProgram, dyeSplatProgram, advectionProgram,
     divergenceProgram, curlProgram, vorticityProgram, pressureProgram,
     gradientProgram, displayProgram,
   ];
@@ -332,7 +335,7 @@ export function createFluidSimulation(
     alpha: number,
     radiusScale = 1,
   ): void {
-    // Velocity splat
+    // Velocity splat (additive force)
     useProgram(splatProgram!);
     gl!.uniform1i(splatProgram!.uniforms["uTarget"] ?? null, 0);
     gl!.activeTexture(gl!.TEXTURE0);
@@ -347,19 +350,25 @@ export function createFluidSimulation(
     blit(velocity.write);
     velocity.swap();
 
-    // Dye splat — premultiplied colour + density in alpha.
-    gl!.uniform4f(
-      splatProgram!.uniforms["color"] ?? null,
-      color[0] * alpha,
-      color[1] * alpha,
-      color[2] * alpha,
-      alpha,
+    // Dye splat — pigment source-over (straight hue + density). New paint
+    // covers old paint so overlapping hues never average into grey.
+    useProgram(dyeSplatProgram!);
+    gl!.uniform1i(dyeSplatProgram!.uniforms["uTarget"] ?? null, 0);
+    gl!.activeTexture(gl!.TEXTURE0);
+    gl!.bindTexture(gl!.TEXTURE_2D, dye.read.texture);
+    gl!.uniform1f(dyeSplatProgram!.uniforms["aspectRatio"] ?? null, canvas.width / Math.max(canvas.height, 1));
+    gl!.uniform2f(dyeSplatProgram!.uniforms["point"] ?? null, x, y);
+    gl!.uniform3f(
+      dyeSplatProgram!.uniforms["color"] ?? null,
+      color[0],
+      color[1],
+      color[2],
     );
+    gl!.uniform1f(dyeSplatProgram!.uniforms["density"] ?? null, alpha);
     gl!.uniform1f(
-      splatProgram!.uniforms["radius"] ?? null,
+      dyeSplatProgram!.uniforms["radius"] ?? null,
       DYE_SPLAT_RADIUS * radiusScale,
     );
-    gl!.bindTexture(gl!.TEXTURE_2D, dye.read.texture);
     blit(dye.write);
     dye.swap();
   }

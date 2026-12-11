@@ -25,7 +25,7 @@ export default function TopBar({ onHome }: TopBarProps) {
         type="button"
         onClick={onHome}
         aria-label="Back to home"
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-white/[0.78] text-sm font-semibold text-ink backdrop-blur-[14px] transition-colors duration-micro hover:border-hairline-hover hover:bg-white/90"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-white/[0.82] text-sm font-semibold text-ink backdrop-blur-[16px] transition-colors duration-micro hover:border-hairline-hover hover:bg-white/90"
       >
         {personalInfo.name
           .split(" ")
@@ -35,7 +35,7 @@ export default function TopBar({ onHome }: TopBarProps) {
           .slice(0, 2)}
       </button>
 
-      <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/[0.78] px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur-[14px]">
+      <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/[0.82] px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur-[16px]">
         <span
           aria-hidden="true"
           className="sonar-dot h-2 w-2 rounded-full bg-emerald-500"
