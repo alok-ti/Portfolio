@@ -1,73 +1,147 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import TopBar from "@/components/app/TopBar";
 import HeroLanding from "@/components/app/HeroLanding";
 import PromptBar from "@/components/app/PromptBar";
 import CategoryPills from "@/components/app/CategoryPills";
-import ActiveView from "@/components/app/ActiveView";
-import { matchIntent, type Category } from "@/lib/intents";
+import Conversation, {
+  type Message,
+  type StreamChip,
+} from "@/components/app/Conversation";
+import { answerQuery, type Answer, type Category } from "@/lib/search";
+import { personalInfo } from "@/data/portfolio";
 
 const EASE_ENTER = [0.22, 1, 0.36, 1] as const;
 
+const PILL_REPLIES: Record<Category, string> = {
+  me: "A quick introduction — and where I've worked.",
+  projects: "Here are the systems I've built end to end — open any card for the full case study.",
+  skills: "This is the stack I reach for in production.",
+  fun: "Something a little more hands-on — try a command in the terminal.",
+  contact: "Let's talk — my inbox is open.",
+};
+
+function answerToMessage(answer: Answer, id: string): Message {
+  const message: Message = {
+    id,
+    role: "assistant",
+    text: answer.reply,
+  };
+  if (answer.source) message.source = answer.source;
+  if (answer.category) message.category = answer.category;
+  if (answer.web) message.web = answer.web;
+  if (answer.externalQuery) message.externalQuery = answer.externalQuery;
+  if (answer.suggestions) {
+    message.suggestions = answer.suggestions.map((suggestion) => ({
+      label: suggestion.label,
+      type: "prompt",
+      value: suggestion.label,
+    }));
+  }
+  return message;
+}
+
 /**
- * Home — the aaabadcode-style conversational portfolio.
+ * Home — the universal search portfolio.
  *
- * Two states inside one clean viewport:
- *  - Hero landing: greeting + role headline + memoji (center).
- *  - Active conversation: compact identity bar + reply + modular card.
- * The prompt bar + category pills live in a shared bottom dock so the
- * transition never jumps. ESC (or the brand mark) returns to the hero.
+ * One clean viewport with two states:
+ *  - Hero landing: greeting + role headline + memoji.
+ *  - Conversation: message stream answering anything — local portfolio
+ *    knowledge, offline utilities, live web summaries, and graceful
+ *    fallback chips (4-layer pipeline in lib/search).
+ * The prompt bar + category pills stay pinned in a shared bottom dock;
+ * ESC (or the brand mark) resets to the hero.
  */
 export default function Home() {
-  const [category, setCategory] = useState<Category | null>(null);
-  const [reply, setReply] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<Category | null>(null);
+  const idCounter = useRef(0);
+  const busyRef = useRef(false);
 
-  const openCategory = useCallback((next: Category, nextReply: string) => {
-    setCategory(next);
-    setReply(nextReply);
+  const nextId = useCallback(() => {
+    idCounter.current += 1;
+    return `msg-${idCounter.current}`;
   }, []);
 
-  const goHome = useCallback(() => {
-    setCategory(null);
-    setReply("");
-  }, []);
+  const ask = useCallback(
+    async (text: string) => {
+      if (busyRef.current) return;
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      busyRef.current = true;
+      setLoading(true);
+      setMessages((prev) => [
+        ...prev,
+        { id: nextId(), role: "user", text: trimmed },
+      ]);
 
-  const handlePrompt = useCallback(
-    (text: string) => {
-      const result = matchIntent(text);
-      if (result.openResume) {
-        window.open("/resume.pdf", "_blank", "noopener,noreferrer");
-      }
-      if (result.category) {
-        openCategory(result.category, result.reply);
-      } else {
-        setReply(result.reply);
-        if (category === null) {
-          // Stay on hero but surface the reply above the dock.
-          setCategory(null);
+      try {
+        const answer = await answerQuery(trimmed);
+        if (answer.openResume) {
+          window.open(personalInfo.resumeUrl, "_blank", "noopener,noreferrer");
         }
+        if (answer.category) setActiveCategory(answer.category);
+        setMessages((prev) => [
+          ...prev,
+          answerToMessage(answer, nextId()),
+        ]);
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: nextId(),
+            role: "assistant",
+            text: "Something went wrong while answering — please try again, or reach me at my email below.",
+            source: "offline",
+          },
+        ]);
+      } finally {
+        setLoading(false);
+        busyRef.current = false;
       }
     },
-    [category, openCategory],
+    [nextId],
   );
 
   const handlePill = useCallback(
-    (next: Category) => {
-      const replies: Record<Category, string> = {
-        me: "A quick introduction — and where I've worked.",
-        projects: "Here are the systems I've built end to end — open any card for the full case study.",
-        skills: "This is the stack I reach for in production.",
-        fun: "Something a little more hands-on — try a command in the terminal.",
-        contact: "Let's talk — my inbox is open.",
-      };
-      openCategory(next, replies[next]);
+    (category: Category) => {
+      if (busyRef.current) return;
+      setActiveCategory(category);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: nextId(),
+          role: "assistant",
+          text: PILL_REPLIES[category],
+          source: "portfolio",
+          category,
+        },
+      ]);
     },
-    [openCategory],
+    [nextId],
   );
 
-  // ESC returns to the hero state.
+  const handleChip = useCallback(
+    (chip: StreamChip) => {
+      if (chip.type === "category") {
+        handlePill(chip.value as Category);
+      } else {
+        void ask(chip.value);
+      }
+    },
+    [ask, handlePill],
+  );
+
+  const goHome = useCallback(() => {
+    setMessages([]);
+    setActiveCategory(null);
+    setLoading(false);
+  }, []);
+
+  // ESC resets to the hero state.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") goHome();
@@ -76,39 +150,41 @@ export default function Home() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [goHome]);
 
+  const inConversation = messages.length > 0 || loading;
+
   return (
     <div id="main" className="flex h-[100dvh] flex-col overflow-hidden">
       <TopBar onHome={goHome} />
 
-      {/* Content area — hero or active conversation */}
+      {/* Content area — hero or conversation */}
       <main className="relative min-h-0 flex-1">
         <AnimatePresence mode="wait">
-          {category === null ? (
+          {!inConversation ? (
             <HeroLanding key="hero" />
           ) : (
-            <ActiveView key={category} category={category} reply={reply} />
+            <motion.div
+              key="chat"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.45, ease: EASE_ENTER }}
+              className="h-full"
+            >
+              <Conversation
+                messages={messages}
+                loading={loading}
+                onChip={handleChip}
+              />
+            </motion.div>
           )}
         </AnimatePresence>
-
-        {/* Hero-state reply bubble (prompt answers without leaving home) */}
-        {category === null && reply ? (
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: EASE_ENTER }}
-            role="status"
-            className="pointer-events-none absolute inset-x-0 bottom-2 mx-auto max-w-xl px-6 text-center text-sm text-muted"
-          >
-            {reply}
-          </motion.p>
-        ) : null}
       </main>
 
       {/* Shared bottom dock — prompt + pills (no jump between states) */}
       <div className="shrink-0 px-5 pb-6 pt-2 md:px-8">
-        <PromptBar onSubmit={handlePrompt} />
+        <PromptBar onSubmit={ask} busy={loading} />
         <div className="mt-3.5">
-          <CategoryPills active={category} onSelect={handlePill} />
+          <CategoryPills active={activeCategory} onSelect={handlePill} />
         </div>
       </div>
     </div>

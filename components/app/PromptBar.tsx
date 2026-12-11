@@ -8,20 +8,24 @@ const EASE_ENTER = [0.22, 1, 0.36, 1] as const;
 
 interface PromptBarProps {
   onSubmit: (text: string) => void;
+  /** While a query is loading, duplicate submissions are disabled. */
+  busy?: boolean;
 }
 
 /**
  * PromptBar — pill-shaped conversational input with a circular send
  * button (skill: interactive prompt bar, 48px+ touch height). Enter
- * submits; empty input is ignored — never a dead input.
+ * submits; the field clears right after submit; empty input is
+ * ignored; duplicate submissions are disabled while loading.
  */
-export default function PromptBar({ onSubmit }: PromptBarProps) {
+export default function PromptBar({ onSubmit, busy = false }: PromptBarProps) {
   const [value, setValue] = useState("");
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const text = value.trim();
-    if (!text) return;
+    if (!text || busy) return;
+    setValue("");
     onSubmit(text);
   };
 
@@ -46,7 +50,8 @@ export default function PromptBar({ onSubmit }: PromptBarProps) {
       <button
         type="submit"
         aria-label="Send prompt"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-micro hover:scale-105 active:scale-95"
+        disabled={busy}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-micro hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
       >
         <ArrowUp size={18} aria-hidden="true" />
       </button>
