@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { FolderOpen, Gamepad2, Layers, Mail, User } from "lucide-react";
-import type { Category } from "@/lib/intents";
+import type { Category } from "@/lib/search";
 
 const EASE_ENTER = [0.22, 1, 0.36, 1] as const;
 
