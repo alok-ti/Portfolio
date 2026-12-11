@@ -153,7 +153,10 @@ export default function Home() {
   const inConversation = messages.length > 0 || loading;
 
   return (
-    <div id="main" className="flex h-[100dvh] flex-col overflow-hidden">
+    <div
+      id="main"
+      className="relative z-10 flex h-[100dvh] flex-col overflow-hidden"
+    >
       <TopBar onHome={goHome} />
 
       {/* Content area — hero or conversation */}

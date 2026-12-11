@@ -12,7 +12,7 @@
 
 @theme {
   /* ---- Surfaces — soft neutral light palette ---- */
-  --color-background: #fafafa; /* Canvas */
+  --color-background: #ffffff; /* Canvas — pure white (fluid fade target) */
   --color-surface: #ffffff; /* Cards / panels */
   --color-elevated: #f3f4f6; /* Pill surfaces / hover */
 
@@ -138,17 +138,21 @@
   top: 0.75rem;
 }
 
-/* Soft layered card — 1px hairline + light ambient shadow */
+/* Soft layered card — frosted glass over the fluid canvas */
 @utility card-soft {
-  background: var(--color-surface);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-card);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
-/* Pill surface (prompt, chips, badges) */
+/* Pill surface (prompt, chips, badges) — frosted glass */
 @utility pill-soft {
-  background: #f9fafb;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
 }

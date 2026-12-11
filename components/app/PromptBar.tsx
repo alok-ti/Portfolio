@@ -37,7 +37,7 @@ export default function PromptBar({ onSubmit, busy = false }: PromptBarProps) {
       onSubmit={submit}
       role="search"
       aria-label="Ask me anything"
-      className="mx-auto flex w-full max-w-xl items-center gap-2 rounded-full border border-hairline bg-surface p-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-colors duration-ui focus-within:border-accent/50"
+      className="mx-auto flex w-full max-w-xl items-center gap-2 rounded-full border border-hairline bg-white/70 p-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] backdrop-blur-[12px] transition-colors duration-ui focus-within:border-accent/50"
     >
       <input
         type="text"
