@@ -80,8 +80,10 @@ export default function HeroLanding() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -24, scale: 0.97 }}
       transition={{ duration: 0.5, ease: EASE_ENTER }}
-      className="flex h-full flex-col items-center justify-center px-6 pb-4 text-center"
+      className="relative flex h-full flex-col items-center justify-center px-6 pb-4 text-center"
     >
+      {/* Soft radial white halo — keeps hero text crisp over the fluid */}
+      <div aria-hidden="true" className="clarity-halo" />
       {/* a) Greeting — fade up from translateY(14px) + blur(6px) */}
       <motion.p
         initial={reduced ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}

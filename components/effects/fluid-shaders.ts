@@ -203,9 +203,10 @@ varying vec2 vUv;
 uniform sampler2D uTexture;
 void main () {
   vec4 c = texture2D(uTexture, vUv);
-  float a = min(c.a, 1.0);
-  // Dye is stored premultiplied — clamp rgb to keep the canvas composite
-  // clean over the pure white page (no dark fringes, no muddy blends).
-  gl_FragColor = vec4(min(c.rgb, vec3(a)), a);
+  // Un-premultiply to recover the vibrant hue, then composite over pure
+  // white with a density boost — lush and saturated, never muddy/greyish.
+  vec3 vibrantColor = clamp(c.rgb / max(c.a, 0.0001), 0.0, 1.0);
+  float density = clamp(c.a * 1.6, 0.0, 0.92);
+  gl_FragColor = vec4(mix(vec3(1.0), vibrantColor, density), 1.0);
 }
 `;

@@ -140,9 +140,9 @@
 
 /* Soft layered card — frosted glass over the fluid canvas */
 @utility card-soft {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-card);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -150,11 +150,29 @@
 
 /* Pill surface (prompt, chips, badges) — frosted glass */
 @utility pill-soft {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
+}
+
+/* Soft radial white clarity halo behind the centre typography */
+.clarity-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 820px);
+  height: min(72vh, 640px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.55) 55%,
+    rgba(255, 255, 255, 0)
+  );
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* Hover lift — translateY(-2px) + deeper ambient shadow */

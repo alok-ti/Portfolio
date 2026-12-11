@@ -197,7 +197,7 @@ function Terminal() {
   };
 
   return (
-    <div className="rounded-[18px] border border-hairline bg-white/60 backdrop-blur-[12px]">
+    <div className="rounded-[18px] border border-hairline bg-white/[0.78] backdrop-blur-[14px]">
       <div
         ref={outputRef}
         aria-label="Terminal output"
