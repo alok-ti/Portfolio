@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
+import FluidCanvas from "@/components/effects/FluidCanvas";
 import { personalInfo } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fafafa",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -111,6 +112,8 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
+        {/* Fluid cursor background (WebGL, reduced-motion aware) */}
+        <FluidCanvas />
         {/* Structured data (JSON-LD) for search engines */}
         <script
           type="application/ld+json"
