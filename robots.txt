@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://alok-ti.github.io/Portfolio/sitemap.xml
