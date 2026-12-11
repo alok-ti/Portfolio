@@ -2,13 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ToastProvider } from "@/components/ui/Toast";
-import { CommandPaletteProvider } from "@/components/navigation/CommandPalette";
-import { Navbar } from "@/components/navigation/Navbar";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { CursorTrail } from "@/components/effects/CursorTrail";
-import SideRails from "@/components/navigation/SideRails";
 import { personalInfo } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -63,8 +57,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#020c1b",
-  colorScheme: "dark",
+  themeColor: "#fafafa",
+  colorScheme: "light",
 };
 
 /* Structured data — Person + WebSite + WebPage graph (JSON-LD). */
@@ -117,14 +111,6 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
-        {/* Film-grain texture layer — static, pointer-transparent */}
-        <div aria-hidden="true" className="grain-overlay" />
-        {/* Reading progress bar */}
-        <ScrollProgress />
-        {/* Cursor glow trail (fine pointers, reduced-motion aware) */}
-        <CursorTrail />
-        {/* Fixed social/email side rails (award-portfolio signature) */}
-        <SideRails />
         {/* Structured data (JSON-LD) for search engines */}
         <script
           type="application/ld+json"
@@ -132,14 +118,7 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <SmoothScrollProvider>
-          <ToastProvider>
-            <CommandPaletteProvider>
-              <Navbar />
-              {children}
-            </CommandPaletteProvider>
-          </ToastProvider>
-        </SmoothScrollProvider>
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   );
