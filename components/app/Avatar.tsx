@@ -12,9 +12,11 @@ interface AvatarProps {
 /**
  * Avatar — hero memoji with soft circular glow pedestal (skill: friendly
  * human anchor). Replace `public/avatar.png` with a custom memoji PNG.
- * `unoptimized` because the site is a static export.
+ * The src is prefixed with the deploy basePath manually because
+ * `next/image` + `unoptimized` does not apply it on string sources.
  */
 export default function Avatar({ size = 180, className = "" }: AvatarProps) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return (
     <div
       className={`relative shrink-0 ${className}`}
@@ -26,7 +28,7 @@ export default function Avatar({ size = 180, className = "" }: AvatarProps) {
       />
       <div className="relative h-full w-full overflow-hidden rounded-full border border-hairline bg-elevated shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
         <Image
-          src="/avatar.png"
+          src={`${base}/avatar.png`}
           alt={`${personalInfo.name} — avatar`}
           width={size}
           height={size}
