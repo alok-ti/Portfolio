@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import TopBar from "@/components/app/TopBar";
 import HeroLanding from "@/components/app/HeroLanding";
@@ -61,6 +62,21 @@ export default function Home() {
   const idCounter = useRef(0);
   const busyRef = useRef(false);
 
+  /**
+   * View Transitions — hero ↔ conversation commits morph smoothly when
+   * the browser supports the API; falls back to a plain update otherwise.
+   */
+  const commit = useCallback((update: () => void) => {
+    const doc = document as Document & {
+      startViewTransition?: (callback: () => void) => void;
+    };
+    if (typeof doc.startViewTransition === "function") {
+      doc.startViewTransition(() => flushSync(update));
+    } else {
+      update();
+    }
+  }, []);
+
   const nextId = useCallback(() => {
     idCounter.current += 1;
     return `msg-${idCounter.current}`;
@@ -73,10 +89,12 @@ export default function Home() {
       if (!trimmed) return;
       busyRef.current = true;
       setLoading(true);
-      setMessages((prev) => [
-        ...prev,
-        { id: nextId(), role: "user", text: trimmed },
-      ]);
+      commit(() => {
+        setMessages((prev) => [
+          ...prev,
+          { id: nextId(), role: "user", text: trimmed },
+        ]);
+      });
 
       try {
         const answer = await answerQuery(trimmed);
@@ -103,25 +121,27 @@ export default function Home() {
         busyRef.current = false;
       }
     },
-    [nextId],
+    [commit, nextId],
   );
 
   const handlePill = useCallback(
     (category: Category) => {
       if (busyRef.current) return;
       setActiveCategory(category);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: nextId(),
-          role: "assistant",
-          text: PILL_REPLIES[category],
-          source: "portfolio",
-          category,
-        },
-      ]);
+      commit(() => {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: nextId(),
+            role: "assistant",
+            text: PILL_REPLIES[category],
+            source: "portfolio",
+            category,
+          },
+        ]);
+      });
     },
-    [nextId],
+    [commit, nextId],
   );
 
   const handleChip = useCallback(
@@ -136,10 +156,12 @@ export default function Home() {
   );
 
   const goHome = useCallback(() => {
-    setMessages([]);
-    setActiveCategory(null);
-    setLoading(false);
-  }, []);
+    commit(() => {
+      setMessages([]);
+      setActiveCategory(null);
+      setLoading(false);
+    });
+  }, [commit]);
 
   // ESC resets to the hero state.
   useEffect(() => {

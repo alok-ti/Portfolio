@@ -67,6 +67,16 @@ export default function FluidCanvas() {
     canvas.height = Math.floor(canvas.clientHeight * dpr);
     engine.resize();
 
+    // Theme tint — white canvas in light mode, deep navy in dark mode.
+    const DARK_TINT: [number, number, number] = [0.043, 0.071, 0.125];
+    const LIGHT_TINT: [number, number, number] = [1, 1, 1];
+    const applyTint = () => {
+      const dark = document.documentElement.classList.contains("dark-theme");
+      engine.setTint(dark ? DARK_TINT : LIGHT_TINT);
+    };
+    applyTint();
+    window.addEventListener("portfolio-theme", applyTint);
+
     // Hue phase — advances with cursor travel (spec: every 15–25px).
     let huePhase = 0;
     let smoothedSpeed = 0;
@@ -291,6 +301,7 @@ export default function FluidCanvas() {
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("portfolio-theme", applyTint);
       document.removeEventListener("visibilitychange", onVisibility);
       engine.dispose();
     };

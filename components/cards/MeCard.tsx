@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { experience, personalInfo } from "@/data/portfolio";
+import { education, certifications, experience, personalInfo } from "@/data/portfolio";
 
 const EASE_ENTER = [0.22, 1, 0.36, 1] as const;
 
@@ -86,6 +86,57 @@ export default function MeCard() {
           </motion.li>
         ))}
       </ol>
+
+      <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+        Education
+      </h3>
+      <ol className="mt-4 space-y-4">
+        {education.map((item, index) => (
+          <motion.li
+            key={item.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.45,
+              ease: EASE_ENTER,
+              delay: 0.3 + Math.min(index, 8) * 0.06,
+            }}
+            className="relative border-l border-hairline pl-5"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full border-2 border-accent bg-surface"
+            />
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <h4 className="text-[15px] font-semibold text-ink">{item.degree}</h4>
+              <span className="metric ml-auto text-xs text-muted">{item.period}</span>
+            </div>
+            <p className="mt-0.5 text-sm text-accent">{item.school}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{item.detail}</p>
+          </motion.li>
+        ))}
+      </ol>
+
+      <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+        Certifications
+      </h3>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {certifications.map((cert, index) => (
+          <motion.li
+            key={cert}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.4,
+              ease: EASE_ENTER,
+              delay: 0.36 + Math.min(index, 8) * 0.06,
+            }}
+            className="pill-soft px-3 py-1.5 text-xs font-medium text-muted"
+          >
+            {cert}
+          </motion.li>
+        ))}
+      </ul>
     </motion.section>
   );
 }

@@ -91,6 +91,8 @@ export interface Project {
   techStack: string[];
   liveUrl: string;
   githubUrl: string;
+  /** Static screenshot path (public/), prefixed with basePath at render. */
+  imageUrl: string;
 }
 
 export interface ExperienceItem {
@@ -194,6 +196,7 @@ export const projects: Project[] = [
     techStack: ["Python", "FastAPI", "LangChain", "pgvector", "Redis", "Next.js"],
     liveUrl: "https://docmind.vercel.app",
     githubUrl: "https://github.com/alok-ti/docmind",
+    imageUrl: "/projects/docmind.png",
   },
   {
     id: "project-2",
@@ -237,6 +240,7 @@ export const projects: Project[] = [
     techStack: ["Python", "MLflow", "Airflow", "Docker", "FastAPI", "AWS"],
     liveUrl: "https://modelforge.vercel.app",
     githubUrl: "https://github.com/alok-ti/modelforge",
+    imageUrl: "/projects/modelforge.png",
   },
   {
     id: "project-3",
@@ -280,6 +284,7 @@ export const projects: Project[] = [
     techStack: ["Python", "PyTorch", "TensorRT", "ONNX", "FastAPI", "Docker"],
     liveUrl: "https://visionqc.vercel.app",
     githubUrl: "https://github.com/alok-ti/visionqc",
+    imageUrl: "/projects/visionqc.png",
   },
   {
     id: "project-4",
@@ -323,6 +328,7 @@ export const projects: Project[] = [
     techStack: ["Python", "LightGBM", "Prophet", "Next.js", "FastAPI", "TimescaleDB"],
     liveUrl: "https://fincast.vercel.app",
     githubUrl: "https://github.com/alok-ti/fincast",
+    imageUrl: "/projects/fincast.png",
   },
 ];
 
@@ -397,4 +403,33 @@ export const skillGroups: SkillGroup[] = [
     category: "Cloud & DevOps",
     skills: ["Docker", "AWS", "MLflow", "Kubernetes"],
   },
+];
+
+/* ------------------------------------------------------------
+ *  Education & certifications
+ * ---------------------------------------------------------- */
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  school: string;
+  period: string;
+  detail: string;
+}
+
+export const education: EducationItem[] = [
+  {
+    id: "edu-1",
+    degree: "B.Tech, Computer Science & Engineering",
+    school: "Medi-Caps University, Indore",
+    period: "2020 — 2024",
+    detail: "Focus: machine learning systems & distributed computing · CGPA 8.7/10",
+  },
+];
+
+export const certifications: string[] = [
+  "DeepLearning.AI — Machine Learning Specialization",
+  "Google Cloud — Professional ML Engineer Path",
+  "AWS Certified Cloud Practitioner",
+  "Hugging Face — Transformers Fundamentals",
 ];

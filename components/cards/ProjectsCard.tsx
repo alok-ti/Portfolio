@@ -15,6 +15,19 @@ function ProjectRow({ project }: { project: Project }) {
       layout="position"
       className="card-soft hover-lift overflow-hidden"
     >
+      {/* Project screenshot — static preview with zero layout shift */}
+      <div className="relative h-40 w-full overflow-hidden border-b border-hairline md:h-48">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${project.imageUrl}`}
+          alt={`${project.title} — interface preview`}
+          width={1200}
+          height={640}
+          loading="lazy"
+          className="h-full w-full object-cover object-top"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/25 via-transparent to-transparent" />
+      </div>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
