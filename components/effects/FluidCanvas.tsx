@@ -215,7 +215,7 @@ export default function FluidCanvas() {
             dx * (1 + i * 0.16),
             dy * (1 + i * 0.16),
             colorAt(p * 5 + i * 6),
-            0.17 * fade + 0.06,
+            0.22 * fade + 0.08,
             1.9,
           );
         }
@@ -253,7 +253,7 @@ export default function FluidCanvas() {
           vx = 70;
           vy = 0;
         }
-        engine!.splat(ex, ey, vx, vy, colorAt(i * 7), 0.15, 2.4);
+        engine!.splat(ex, ey, vx, vy, colorAt(i * 7), 0.19, 2.4);
       }
       engine!.setTurbulence(0.22);
     };
