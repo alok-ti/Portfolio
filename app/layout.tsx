@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.png`,
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.png`,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -59,7 +63,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#ffffff",
-  colorScheme: "light",
+  colorScheme: "light dark",
 };
 
 /* Structured data — Person + WebSite + WebPage graph (JSON-LD). */
@@ -107,6 +111,15 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* No-flash theme: apply saved dark mode before first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-theme')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="bg-background font-sans text-ink antialiased">
         {/* Keyboard users: first tab stop jumps straight to content. */}
         <a href="#main" className="skip-link">

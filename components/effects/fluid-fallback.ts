@@ -15,6 +15,7 @@ export interface Fallback2D {
     radiusScale?: number,
   ) => void;
   setTurbulence: (value: number) => void;
+  setTint: (color: [number, number, number]) => void;
   step: (dt: number) => void;
   render: () => void;
   resize: () => void;
@@ -38,6 +39,7 @@ export function create2DFallback(canvas: HTMLCanvasElement): Fallback2D | null {
   if (!context) return null;
 
   const blobs: Blob[] = [];
+  let tint: [number, number, number] = [1, 1, 1];
 
   function resize(): void {
     canvas.width = Math.floor(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
@@ -63,6 +65,9 @@ export function create2DFallback(canvas: HTMLCanvasElement): Fallback2D | null {
     setTurbulence() {
       // 2D fallback has no solver — velocity drift is already decorative.
     },
+    setTint(color) {
+      tint = color;
+    },
     step(dt) {
       for (const blob of blobs) {
         blob.x += blob.vx * dt;
@@ -75,9 +80,11 @@ export function create2DFallback(canvas: HTMLCanvasElement): Fallback2D | null {
       while (blobs.length > 0 && (blobs[0]?.alpha ?? 0) < 0.01) blobs.shift();
     },
     render() {
-      // Fade toward white, then paint soft radial blobs (alpha compositing).
+      // Fade toward the canvas tint, then paint soft radial blobs (alpha compositing).
+      const [tr, tg, tb] = tint;
+      const tintRgb = `${Math.round(tr * 255)}, ${Math.round(tg * 255)}, ${Math.round(tb * 255)}`;
       context!.globalCompositeOperation = "source-over";
-      context!.fillStyle = "rgba(255, 255, 255, 0.12)";
+      context!.fillStyle = `rgba(${tintRgb}, 0.12)`;
       context!.fillRect(0, 0, canvas.width, canvas.height);
       for (const blob of blobs) {
         const gradient = context!.createRadialGradient(

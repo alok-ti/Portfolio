@@ -68,6 +68,8 @@ export interface FluidSimulation {
   ) => void;
   /** Extra vorticity confinement for fast gestures (0..~1.2). */
   setTurbulence: (value: number) => void;
+  /** Canvas background colour the dye composites over (white or dark). */
+  setTint: (color: [number, number, number]) => void;
   step: (dt: number) => void;
   render: () => void;
   resize: () => void;
@@ -325,6 +327,7 @@ export function createFluidSimulation(
   // ---- Public API ----
 
   let turbulence = 0;
+  let tint: [number, number, number] = [1, 1, 1];
 
   function splat(
     x: number,
@@ -375,6 +378,10 @@ export function createFluidSimulation(
 
   function setTurbulence(value: number): void {
     turbulence = Math.max(0, Math.min(value, 1.2));
+  }
+
+  function setTint(color: [number, number, number]): void {
+    tint = color;
   }
 
   function step(dt: number): void {
@@ -472,6 +479,12 @@ export function createFluidSimulation(
     gl!.clear(gl!.COLOR_BUFFER_BIT);
     useProgram(displayProgram!);
     gl!.uniform1i(displayProgram!.uniforms["uTexture"] ?? null, 0);
+    gl!.uniform3f(
+      displayProgram!.uniforms["uBg"] ?? null,
+      tint[0],
+      tint[1],
+      tint[2],
+    );
     gl!.activeTexture(gl!.TEXTURE0);
     gl!.bindTexture(gl!.TEXTURE_2D, dye.read.texture);
     blit(null);
@@ -487,5 +500,5 @@ export function createFluidSimulation(
     gl!.getExtension("WEBGL_lose_context")?.loseContext();
   }
 
-  return { splat, setTurbulence, step, render, resize, dispose };
+  return { splat, setTurbulence, setTint, step, render, resize, dispose };
 }

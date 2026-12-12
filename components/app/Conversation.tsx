@@ -71,6 +71,29 @@ interface ConversationProps {
 }
 
 /**
+ * TypewriterText — word-by-word reveal for assistant answers
+ * (AI-feel). CSS keyframes only (GPU-friendly); reduced-motion
+ * users see the full text immediately via a media query.
+ */
+function TypewriterText({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, index) => (
+        <span
+          key={`${index}-${word}`}
+          className="type-word"
+          style={{ animationDelay: `${Math.min(index, 80) * 0.026 + (index > 80 ? 0.6 : 0)}s` }}
+        >
+          {word}
+          {index < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/**
  * Conversation — the scrollable message stream (skill: conversational
  * stream of messages and interactive cards). User bubbles, assistant
  * replies with source badges, rich web summary cards, expandable
@@ -129,7 +152,7 @@ export default function Conversation({
                 <div className="flex-1 space-y-2.5">
                   {message.source ? <SourceBadge source={message.source} /> : null}
                   <p className="text-[15px] leading-relaxed text-ink">
-                    {message.text}
+                    <TypewriterText text={message.text} />
                   </p>
                 </div>
               </div>

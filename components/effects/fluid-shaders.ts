@@ -222,13 +222,14 @@ precision highp float;
 precision highp sampler2D;
 varying vec2 vUv;
 uniform sampler2D uTexture;
+uniform vec3 uBg;
 void main () {
   vec4 c = texture2D(uTexture, vUv);
-  // Un-premultiply to recover the vivid hue, then composite over pure
-  // white: high density multiplier (2.0x), max opacity 0.88 — every
-  // colour pops (yellows, cyans, limes included) with zero washout.
+  // Un-premultiply to recover the vivid hue, then composite over the
+  // canvas background (white in light mode): high density multiplier
+  // (2.0x), max opacity 0.88 — every colour pops with zero washout.
   vec3 vibrantColor = clamp(c.rgb / max(c.a, 0.0001), 0.0, 1.0);
   float density = clamp(c.a * 2.0, 0.0, 0.88);
-  gl_FragColor = vec4(mix(vec3(1.0), vibrantColor, density), 1.0);
+  gl_FragColor = vec4(mix(uBg, vibrantColor, density), 1.0);
 }
 `;

@@ -52,6 +52,53 @@ export default function ContactCard() {
         )}
       </button>
 
+      {/* Structured contact form — composes a pre-filled email (backend-free) */}
+      <form
+        className="mx-auto mt-5 w-full max-w-md space-y-2.5 text-left"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          const name = String(data.get("name") ?? "").trim();
+          const from = String(data.get("email") ?? "").trim();
+          const body = String(data.get("message") ?? "").trim();
+          const subject = encodeURIComponent(`Portfolio enquiry from ${name || "a visitor"}`);
+          const content = encodeURIComponent(`${body}\n\n— ${name} (${from})`);
+          window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${content}`;
+        }}
+      >
+        <div className="grid grid-cols-2 gap-2.5">
+          <input
+            name="name"
+            required
+            placeholder="Your name"
+            aria-label="Your name"
+            className="pill-soft min-h-[44px] px-4 text-sm text-ink placeholder:text-muted focus:outline-none"
+          />
+          <input
+            name="email"
+            type="email"
+            required
+            placeholder="Email"
+            aria-label="Your email"
+            className="pill-soft min-h-[44px] px-4 text-sm text-ink placeholder:text-muted focus:outline-none"
+          />
+        </div>
+        <textarea
+          name="message"
+          required
+          rows={3}
+          placeholder="What would you like to build together?"
+          aria-label="Your message"
+          className="w-full resize-none rounded-[18px] border border-hairline bg-glass px-4 py-3 text-sm text-ink placeholder:text-muted backdrop-blur-[16px] focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="w-full rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-transform duration-micro hover:scale-[1.02]"
+        >
+          Compose message
+        </button>
+      </form>
+
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
         <a
           href={`mailto:${personalInfo.email}`}
