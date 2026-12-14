@@ -34,6 +34,8 @@ function answerToMessage(answer: Answer, id: string): Message {
   if (answer.category) message.category = answer.category;
   if (answer.web) message.web = answer.web;
   if (answer.externalQuery) message.externalQuery = answer.externalQuery;
+  if (answer.citations) message.citations = answer.citations;
+  if (answer.meta) message.meta = answer.meta;
   if (answer.suggestions) {
     message.suggestions = answer.suggestions.map((suggestion) => ({
       label: suggestion.label,
