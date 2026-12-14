@@ -34,6 +34,10 @@ export interface Message {
   };
   suggestions?: StreamChip[];
   externalQuery?: string;
+  /** Numbered sources behind a synthesized web answer. */
+  citations?: Array<{ index: number; title: string; url: string; sourceName: string }>;
+  /** Answer-engine telemetry: intent, latency, source names. */
+  meta?: { intent: string; latencyMs: number; sources: string[] };
 }
 
 const CARD_MAP: Record<Category, () => React.JSX.Element> = {
@@ -193,6 +197,35 @@ export default function Conversation({
                       ) : null}
                     </div>
                   </div>
+                </div>
+              ) : null}
+
+              {/* Answer-engine footer — telemetry + numbered citations */}
+              {message.meta || (message.citations && message.citations.length > 0) ? (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  {message.meta ? (
+                    <span className="metric text-[10px] text-muted">
+                      {message.meta.intent} · {message.meta.latencyMs}ms
+                      {message.meta.sources.length > 0
+                        ? ` · ${message.meta.sources.length} source${message.meta.sources.length > 1 ? "s" : ""}`
+                        : ""}
+                    </span>
+                  ) : null}
+                  {message.citations?.map((citation) => (
+                    <a
+                      key={citation.index}
+                      href={citation.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={citation.title}
+                      className="inline-flex items-center gap-1 text-[11px] text-muted transition-colors duration-micro hover:text-ink"
+                    >
+                      <span className="rounded-full border border-hairline px-1.5 py-0.5 text-[10px]">
+                        [{citation.index}]
+                      </span>
+                      {citation.sourceName}
+                    </a>
+                  ))}
                 </div>
               ) : null}
 
